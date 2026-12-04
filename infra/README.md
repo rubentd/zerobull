@@ -17,6 +17,7 @@ S3 privado + CloudFront (OAC) + ACM + Route 53. Todo en **us-east-1** (requisito
      --parameter-overrides HostedZoneId=<ZONE_ID>
    ```
    La rama que puede desplegar es `master` (parámetro `GitHubBranch`).
+   Si GitHub emite el `sub` con IDs inmutables (`repo:OWNER@ID/REPO@ID:...`), agregar `GitHubSubjectOverride=<ese sub>`.
    Si la cuenta ya tiene el proveedor OIDC de GitHub, agregar `CreateGitHubOidcProvider=false ExistingGitHubOidcProviderArn=<arn>`.
    El certificado se valida solo por DNS (10-30 min la primera vez).
 
