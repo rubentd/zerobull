@@ -14,6 +14,12 @@ Parameters:
   GitHubBranch:
     Type: String
     Default: master
+  GitHubSubjectOverride:
+    Type: String
+    Default: ''
+    Description: >-
+      Extra accepted OIDC subject, for repos where GitHub emits the immutable-ID format,
+      e.g. repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/master (see the sub claim in the failed Actions run).
   CreateGitHubOidcProvider:
     Type: String
     AllowedValues: ['true', 'false']
@@ -25,6 +31,7 @@ Parameters:
 
 Conditions:
   CreateOidc: !Equals [!Ref CreateGitHubOidcProvider, 'true']
+  HasSubjectOverride: !Not [!Equals [!Ref GitHubSubjectOverride, '']]
 
 Resources:
   Bucket:
@@ -171,7 +178,10 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepo}:ref:refs/heads/${GitHubBranch}'
+                token.actions.githubusercontent.com:sub: !If
+                  - HasSubjectOverride
+                  - [!Sub 'repo:${GitHubRepo}:ref:refs/heads/${GitHubBranch}', !Ref GitHubSubjectOverride]
+                  - !Sub 'repo:${GitHubRepo}:ref:refs/heads/${GitHubBranch}'
       Policies:
         - PolicyName: deploy
           PolicyDocument:
