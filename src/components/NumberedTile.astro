@@ -1,10 +1,10 @@
 ---
-interface Props { n: string; title: string; text: string; image: string; alt: string; w: number; h: number; bg: string; numColor: string; fit?: 'height' | 'width' }
-const { n, title, text, image, alt, w, h, bg, numColor, fit = 'height' } = Astro.props;
+interface Props { n: string; title: string; text: string; image: string; alt: string; w: number; h: number; bg: string; numColor: string; fit?: 'height' | 'width'; scale?: number }
+const { n, title, text, image, alt, w, h, bg, numColor, fit = 'height', scale } = Astro.props;
 ---
 <div class="tile">
   <div class="media" style={`background:${bg}`}>
-    <img src={image} width={w} height={h} alt={alt} loading="lazy" class={fit} />
+    <img src={image} width={w} height={h} alt={alt} loading="lazy" class={fit} style={scale ? `width:${scale}%;max-width:none` : undefined} />
     <span class="num" style={`color:${numColor}`} aria-hidden="true">{n}</span>
   </div>
   <span class="tab"><span class="sr-only">{n}. </span>{title}</span>
@@ -12,9 +12,9 @@ const { n, title, text, image, alt, w, h, bg, numColor, fit = 'height' } = Astro
 </div>
 <style>
   .tile { display: flex; flex-direction: column; }
-  .media { position: relative; height: 340px; border-radius: 32px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
-  img.height { height: 92%; width: auto; object-fit: contain; }
-  img.width { width: 92%; height: auto; object-fit: contain; }
+  .media { position: relative; height: 430px; box-sizing: border-box; padding-bottom: 104px; border-radius: 32px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
+  img.height { height: 100%; width: auto; object-fit: contain; }
+  img.width { width: 92%; max-height: 100%; height: auto; object-fit: contain; }
   .num { position: absolute; left: 10px; bottom: 30px; font-weight: 400; font-stretch: 100%; font-size: 112px; line-height: .8; letter-spacing: -.06em; }
   .tab { align-self: flex-start; margin-top: -26px; position: relative; padding: 8px 18px 4px 14px; border-radius: 0 22px 0 0; background: var(--lime); font-weight: 800; font-size: 20px; }
   p { margin: 6px 6px 4px; font-size: 15px; line-height: 1.4; }
