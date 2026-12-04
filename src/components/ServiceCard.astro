@@ -1,0 +1,22 @@
+---
+interface Props { title: string; items: string[]; cta: string; variant: 'orange' | 'cream' | 'lime'; bend?: boolean }
+const { title, items, cta, variant, bend = false } = Astro.props;
+---
+<a href="#postula" class:list={['card', variant, { bend }]}>
+  <h3>{title}</h3>
+  <ul>{items.map((i) => <li>ø {i}</li>)}</ul>
+  <span class="cta">{cta}
+    <span class="circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+  </span>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: 18px; min-height: 340px; padding: 40px 30px 30px; border-radius: 48px; color: #111; text-decoration: none; }
+  .orange { background: var(--orange); } .cream { background: var(--cream); } .lime { background: var(--lime); }
+  .bend { min-height: 400px; padding-top: 64px; border-radius: var(--radius-bend); }
+  h3 { margin: 0; font-weight: 900; font-stretch: 112%; font-size: clamp(28px, 7vw, 34px); line-height: 1; letter-spacing: -.025em; overflow-wrap: break-word; }
+  @media (max-width: 479px) { h3 { hyphens: auto; } }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 17px; }
+  .cta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+  .circle { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 999px; background: #111; color: var(--cream); }
+  .cream .circle { background: var(--orange); color: #111; }
+</style>

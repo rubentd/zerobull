@@ -1,0 +1,17 @@
+---
+interface Props { text: string; variant?: 'orange' | 'lime'; reverse?: boolean; tilt?: boolean }
+const { text, variant = 'orange', reverse = false, tilt = false } = Astro.props;
+---
+<div class:list={['wrap', variant, { tilt }]} aria-hidden="true">
+  <div class:list={['track', { reverse }]}><span>{text}&nbsp;</span><span>{text}&nbsp;</span></div>
+</div>
+<style>
+  .wrap { color: #111; padding: 16px 0; overflow: hidden; }
+  .orange { background: var(--orange); }
+  .lime { background: var(--lime); }
+  .tilt { transform: rotate(-2deg); margin: 0 -20px; }
+  .track { display: flex; width: max-content; font-weight: 900; font-stretch: 112%; font-size: 34px; letter-spacing: -.03em; white-space: nowrap; gap: 28px; animation: mq 22s linear infinite; }
+  .reverse { animation-direction: reverse; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+</style>

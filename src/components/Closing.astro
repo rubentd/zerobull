@@ -1,0 +1,32 @@
+---
+import Button from './ui/Button.astro';
+import { site } from '../data/site';
+---
+<section>
+  <div class="container block">
+    <div class="copy">
+      <h2 class="display">Zero Bullshit.</h2>
+      <p>Te traemos clientes y ventas. Tú sigues con tu negocio.</p>
+      <div class="actions">
+        <Button href="#postula" variant="ink" arrow>Postula tu marca</Button>
+        <Button href={site.whatsapp.link} variant="lime" icon>Escríbenos por WhatsApp</Button>
+      </div>
+    </div>
+    <div class="art">
+      <img class="burst" src="/assets/zero/zero-burst.webp" width="151" height="226" alt="" aria-hidden="true" loading="lazy" />
+      <img class="zero" src="/assets/zero/zero-celebrating.webp" width="571" height="800" alt="Zero celebrando" loading="lazy" />
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 24px 20px 64px; }
+  .block { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 56px 48px 0; border-radius: 48px 120px 48px 48px / 48px 170px 48px 48px; background: var(--orange); color: #111; }
+  .copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 56px; }
+  .display { font-size: clamp(56px, 8vw, 120px); line-height: .9; letter-spacing: -.045em; }
+  p { margin: 0; font-size: 20px; font-weight: 600; max-width: 460px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .art { flex: 1 1 340px; min-width: 0; position: relative; display: flex; justify-content: center; align-items: flex-end; height: 420px; }
+  .burst { position: absolute; top: 10px; left: 8%; width: 70px; height: auto; transform: scaleX(-1); }
+  .zero { position: relative; height: 410px; width: auto; filter: drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+  @media (max-width: 767px) { .block { padding: 40px 24px 0; } .art { height: 340px; } .zero { height: 330px; } }
+</style>

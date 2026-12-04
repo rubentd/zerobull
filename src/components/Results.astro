@@ -1,0 +1,38 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import MetricCard from './MetricCard.astro';
+---
+<section id="resultados">
+  <div class="container row">
+    <div class="copy">
+      <Eyebrow>Resultados</Eyebrow>
+      <h2 class="h2">Clientes y ventas, en un tiempo razonable, a un costo razonable.</h2>
+      <p>Te mostramos lo que importa: cuánto te cuesta cada cliente, cada venta y cuánto vuelve por cada peso invertido.</p>
+      <img src="/assets/zero/zero-thumbs-up.webp" width="462" height="800" alt="Zero con el pulgar arriba" loading="lazy" />
+    </div>
+    <!-- PLACEHOLDERS: todas las cifras están pendientes de datos reales -->
+    <div class="metrics">
+      <MetricCard variant="orange" bend label="ROAS" value="[0,0x]" note="[Rubro] · últimos [90] días" bars />
+      <MetricCard variant="surface" label="COSTO POR CLIENTE" value="[$0.000]" delta="[−0%] vs. antes" />
+      <MetricCard variant="peach" label="COSTO POR VENTA" value="[$0.000]" note="[Rubro] · [60] días" />
+      <div class="case">
+        <span class="lbl">CASO</span>
+        <span class="t">Terapias a Mano: [resultado del caso en una línea]</span>
+        <a href="#portafolio">Ver el antes y después →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 64px 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .copy { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .h2 { font-size: clamp(40px, 5vw, 64px); }
+  p { margin: 0; color: var(--ink-muted); font-size: 18px; max-width: 460px; }
+  img { height: 260px; width: auto; align-self: flex-start; filter: drop-shadow(0 0 60px rgba(236,99,66,.45)); }
+  .metrics { flex: 1 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; }
+  .case { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 30px; border-radius: 32px; background: var(--surface); }
+  .lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--ink-muted); }
+  .t { font-weight: 900; font-stretch: 112%; font-size: 26px; line-height: 1.05; }
+  .case a { font-weight: 800; color: var(--orange-text); }
+</style>

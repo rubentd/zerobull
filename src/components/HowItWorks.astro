@@ -1,0 +1,33 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import NumberedTile from './NumberedTile.astro';
+---
+<section id="como">
+  <div class="container col">
+    <div class="top">
+      <div class="head"><Eyebrow>Cómo funciona</Eyebrow><h2 class="h2">Tú solo apareces. <span class="o">Nosotros hacemos el resto.</span></h2></div>
+      <p>1 a 2 horas en tu oficina, cada quince días o una vez al mes. Salimos con decenas de clips en tendencia.</p>
+    </div>
+    <div class="frame">
+      <NumberedTile n="01" title="Vamos" text="A tu oficina, tu local o tu taller. Donde pasa la magia." image="/assets/zero/zero-waving.webp" alt="Zero saludando" w={574} h={800} bg="#111" numColor="#ddfe52" />
+      <NumberedTile n="02" title="Grabamos" text="Decenas de clips en tendencia. Nosotros dirigimos, tú solo apareces." image="/assets/zero/zero-camera.webp" alt="Zero grabando con una cámara de cine" w={573} h={800} bg="#ec6342" numColor="#ddfe52" />
+      <NumberedTile n="03" title="Publicamos" text="Con estrategia y la voz de tu marca. Nada de contenido a lo loco." image="/assets/zero/zero-laptop.webp" alt="Zero editando en su laptop" w={728} h={800} bg="#f8cdb9" numColor="#ec6342" fit="width" />
+      <NumberedTile n="04" title="Medimos" text="Clientes y ventas reales. Números claros, cada mes." image="/assets/zero/zero-flexing.webp" alt="Zero sacando músculo" w={516} h={800} bg="#111" numColor="#ddfe52" />
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 48px 20px 64px; }
+  .col { display: flex; flex-direction: column; gap: 32px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+  .head { display: flex; flex-direction: column; gap: 14px; max-width: 700px; }
+  .o { color: var(--orange-text); }
+  .top p { margin: 0; max-width: 380px; color: var(--ink-muted); font-size: 18px; }
+  .frame { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; padding: 14px; border-radius: 48px; background: var(--lime); color: #111; }
+  @media (max-width: 767px) {
+    .frame { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; border-radius: 32px; }
+    .frame :global(.media) { height: 260px; }
+    .frame :global(.num) { font-size: 84px; bottom: 24px; }
+    .frame :global(.tab) { font-size: 17px; }
+  }
+</style>

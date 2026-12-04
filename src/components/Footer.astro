@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site';
+---
+<footer>
+  <div class="container top">
+    <div class="brand">
+      <img src="/assets/logos/zerobull-wordmark-cream.svg" alt="zerøbull" height="40" style="height:40px;width:auto" />
+      <p>Agencia creativa para pymes. Marca, contenido y ads con resultados medibles.</p>
+      <img src="/assets/logos/zerobull-badge-pill.svg" alt="" aria-hidden="true" height="56" style="height:56px;width:auto" />
+    </div>
+    <div class="cols">
+      <div><span class="lbl">CONTACTO</span>
+        <a href={site.whatsapp.link}>WhatsApp {site.whatsapp.display}</a>
+        <a href={site.url}>zerobull.agency</a></div>
+      <div><span class="lbl">REDES</span>
+        <a href={site.instagram}>Instagram · @zerobull.agency</a>
+        <a href={site.tiktok}>TikTok · @zerobull.agency</a></div>
+      <div><span class="lbl">OFICINA</span>
+        <address>Badajoz 100, of. 1014<br />Las Condes, Región Metropolitana</address></div>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© 2026 zerøbull agency</span>
+    <span class="made">Hecho sin bullshit <img src="/assets/logos/zerobull-icon-circle.svg" alt="" aria-hidden="true" width="24" height="24" /></span>
+  </div>
+</footer>
+<style>
+  footer { padding: 48px 20px 40px; }
+  .top { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-start; }
+  .brand { display: flex; flex-direction: column; gap: 18px; max-width: 360px; align-items: flex-start; }
+  .brand p { margin: 0; color: var(--ink-muted); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px; flex: 1 1 560px; min-width: 0; max-width: 760px; }
+  .cols > div { display: flex; flex-direction: column; gap: 10px; }
+  .lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--ink-muted); }
+  .cols a { font-weight: 700; text-decoration: none; }
+  .cols a:hover { color: var(--lime); }
+  address { font-style: normal; font-weight: 700; line-height: 1.5; }
+  .bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+  .made { display: inline-flex; align-items: center; gap: 10px; }
+  @media (max-width: 767px) { footer { padding-bottom: 110px; } }
+</style>

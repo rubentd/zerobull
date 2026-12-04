@@ -1,0 +1,67 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import ReelCard from './ReelCard.astro';
+const filters = [['todos', 'Todos'], ['salud', 'Salud y estética'], ['comercio', 'Comercio'], ['servicios', 'Servicios']];
+---
+<section id="portafolio">
+  <div class="container col">
+    <div class="top">
+      <div class="head"><Eyebrow>Portafolio</Eyebrow><h2 class="h2">Reels que <span class="hl">venden</span>.</h2></div>
+      <div class="filters" role="group" aria-label="Filtrar por rubro">
+        {filters.map(([k, t], i) => <button type="button" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+      </div>
+    </div>
+    <!-- PLACEHOLDERS: reels, rubros y vistas pendientes. data-rubro es provisional. -->
+    <div class="reels">
+      <ReelCard rubro="salud" variant="orange" featured tag="TERAPIAS A MANO" title="[Título del reel]" views="[vistas]" />
+      <ReelCard rubro="comercio" variant="surface" tag="[RUBRO]" title="[Título del reel]" views="[vistas]" />
+      <ReelCard rubro="servicios" variant="peach" tag="[RUBRO]" title="Detrás de cámara" views="[vistas]" image="/assets/zero/zero-beanie.webp" />
+      <ReelCard rubro="comercio" variant="lime" tag="[RUBRO]" title="[Título del reel]" views="[vistas]" />
+    </div>
+    <div class="ba">
+      <div class="before"><span class="lbl">ANTES · TERAPIAS A MANO</span><span class="t">[Imagen de la marca antes]</span></div>
+      <div class="after"><span class="lbl">DESPUÉS · TERAPIAS A MANO</span><span class="t">[Imagen de la marca después]</span></div>
+    </div>
+  </div>
+</section>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const reels = document.querySelectorAll<HTMLElement>('.reels [data-rubro]');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      reels.forEach((r) => (r.hidden = f !== 'todos' && r.dataset.rubro !== f));
+    }),
+  );
+  // Pausa los videos fuera de pantalla; con reduced motion no se reproducen.
+  const videos = document.querySelectorAll<HTMLVideoElement>('.reels video');
+  if (videos.length) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) videos.forEach((v) => (v.autoplay = false, v.pause()));
+    else {
+      const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? (e.target as HTMLVideoElement).play() : (e.target as HTMLVideoElement).pause())));
+      videos.forEach((v) => io.observe(v));
+    }
+  }
+</script>
+<style>
+  section { padding: 64px 20px 80px; }
+  .col { display: flex; flex-direction: column; gap: 28px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+  .head { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button { height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--sand); color: #111; font: inherit; font-weight: 700; cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--orange); }
+  .reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+  .ba > div { min-height: 220px; padding: 26px; border-radius: 32px; color: #111; display: flex; flex-direction: column; justify-content: space-between; }
+  .before { background: var(--peach); }
+  .after { background: var(--orange); border-radius: 32px 72px 32px 32px / 32px 104px 32px 32px !important; }
+  .lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+  .before .lbl { color: var(--on-pastel-muted); }
+  .t { font-weight: 800; font-size: 20px; }
+  @media (max-width: 767px) {
+    .reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; }
+    .reels :global(.reel) { flex: 0 0 46vw; scroll-snap-align: start; }
+  }
+</style>
