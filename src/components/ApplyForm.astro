@@ -1,0 +1,132 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import { site } from '../data/site';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<section id="postula">
+  <div class="container row">
+    <div class="copy">
+      <Eyebrow>El filtro</Eyebrow>
+      <h2 class="display">No trabajamos con cualquiera.</h2>
+      <p>Tenemos un portafolio selecto: analizamos tu marca y solo te aceptamos si hay buen fit. Te respondemos con un sí o un no honesto.</p>
+      <div class="zero">
+        <div class="glow"></div>
+        <img src="/assets/zero/zero-arms-crossed.webp" width="463" height="800" alt="Zero con los brazos cruzados" loading="lazy" />
+        <p class="bubble">Si no hay fit, te lo decimos.</p>
+      </div>
+    </div>
+
+    <div class="card" data-form-card>
+      <span class="sticker">solo buen fit</span>
+      <form data-endpoint={endpoint} novalidate>
+        <h3>Postula tu marca</h3>
+        <div class="field"><label for="business">Nombre de tu negocio</label>
+          <input id="business" name="business" type="text" required placeholder="Ferretería Don Pepe" autocomplete="organization" aria-describedby="e-business" />
+          <span class="err" id="e-business" data-msg="Cuéntanos cómo se llama tu negocio" role="alert"></span></div>
+        <div class="field"><label for="instagram">Instagram</label>
+          <input id="instagram" name="instagram" type="text" required placeholder="@tunegocio" aria-describedby="e-instagram" />
+          <span class="err" id="e-instagram" data-msg="Necesitamos tu Instagram para ver tu marca" role="alert"></span></div>
+        <div class="two">
+          <div class="field"><label for="industry">Rubro</label>
+            <select id="industry" name="industry"><option>Salud y estética</option><option>Comercio</option><option>Servicios profesionales</option><option>Otro</option></select></div>
+          <div class="field"><label for="budget">Presupuesto mensual</label>
+            <select id="budget" name="budget">{site.budgets.map((b) => <option>{b}</option>)}</select></div>
+        </div>
+        <div class="field"><label for="whatsapp">WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="tel" required placeholder="+56 9" autocomplete="tel" aria-describedby="e-whatsapp" />
+          <span class="err" id="e-whatsapp" data-msg="Necesitamos tu WhatsApp para responderte" role="alert"></span></div>
+        <p class="err form-err" data-form-error role="alert" hidden></p>
+        <button type="submit" class="submit">Postular
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></button>
+        <p class="note">Te respondemos en {site.responseTime}, con un sí o un no honesto.</p>
+      </form>
+      <div class="done" data-done hidden tabindex="-1">
+        <img src="/assets/zero/zero-thumbs-up.webp" width="462" height="800" alt="Zero con el pulgar arriba" loading="lazy" />
+        <h3>¡Recibido!</h3>
+        <p>Revisamos tu marca y te respondemos por WhatsApp con un sí o un no honesto.</p>
+        <a class="wa" href={site.whatsapp.link}>Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const card = document.querySelector<HTMLElement>('[data-form-card]')!;
+  const form = card.querySelector<HTMLFormElement>('form')!;
+  const done = card.querySelector<HTMLElement>('[data-done]')!;
+  const formErr = card.querySelector<HTMLElement>('[data-form-error]')!;
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input[required]'));
+
+  const check = (el: HTMLInputElement) => {
+    const msg = form.querySelector<HTMLElement>(`#e-${el.id}`)!;
+    const bad = !el.value.trim();
+    el.setAttribute('aria-invalid', String(bad));
+    msg.textContent = bad ? msg.dataset.msg ?? '' : '';
+    return !bad;
+  };
+  fields.forEach((f) => f.addEventListener('blur', () => f.value && check(f)));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formErr.hidden = true;
+    const ok = fields.map(check).every(Boolean);
+    if (!ok) return form.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      formErr.textContent = 'El envío aún no está configurado. Escríbenos por WhatsApp mientras tanto.';
+      formErr.hidden = false;
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('.submit')!;
+    btn.disabled = true;
+    try {
+      const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      formErr.textContent = 'No pudimos enviar tu postulación. Inténtalo de nuevo o escríbenos por WhatsApp.';
+      formErr.hidden = false;
+      btn.disabled = false;
+    }
+  });
+</script>
+<style>
+  section { padding: 112px 20px 72px; }
+  .row { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .display { font-size: clamp(44px, 6vw, 84px); }
+  .copy > p { margin: 0; color: var(--ink-muted); font-size: 19px; max-width: 480px; }
+  .zero { position: relative; height: 360px; display: flex; align-items: flex-end; }
+  .glow { position: absolute; left: 0; bottom: 0; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(closest-side, rgba(236,99,66,.55), rgba(236,99,66,0)); }
+  .zero img { position: relative; height: 340px; width: auto; margin-left: 40px; }
+  .bubble { position: absolute; left: 270px; top: 20px; margin: 0; max-width: 220px; padding: 14px 18px; border-radius: 28px 28px 28px 6px; background: var(--cream); color: #111; font-weight: 800; font-size: 17px; line-height: 1.3; }
+  .card { flex: 1 1 420px; min-width: 0; max-width: 520px; position: relative; padding: 40px 32px 32px; border-radius: 48px; background: var(--cream); color: #111; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  form[hidden], .done[hidden] { display: none; }
+  .sticker { position: absolute; top: -16px; right: 32px; padding: 8px 16px; border-radius: 999px; background: #111; color: var(--lime); font-weight: 900; font-stretch: 112%; font-size: 16px; transform: rotate(5deg); }
+  h3 { margin: 0; font-weight: 900; font-stretch: 112%; font-size: 38px; line-height: 1; letter-spacing: -.025em; }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  label { font-weight: 800; font-size: 15px; }
+  input, select { width: 100%; min-height: 56px; padding: 0 20px; border: 0; border-radius: 14px; background: var(--sand); color: #111; font: inherit; font-weight: 500; font-size: 17px; }
+  select { padding: 0 16px; }
+  input::placeholder { color: var(--on-pastel-muted); }
+  input[aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--danger-on-pastel); }
+  .card :where(a, button, input, select):focus-visible { outline-color: #111; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .err { margin: 0; min-height: 0; font-size: 14px; font-weight: 700; color: var(--danger-on-pastel); }
+  .submit { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 62px; margin-top: 6px; border: 0; border-radius: 999px; background: var(--orange); color: #111; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer; transition: transform var(--dur-fast); }
+  .submit:hover { background: var(--orange-press); } .submit:active { transform: scale(.97); } .submit:disabled { opacity: .6; cursor: wait; }
+  .note { margin: 0; text-align: center; font-size: 14px; color: var(--on-pastel-muted); }
+  .done { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .done img { height: 220px; width: auto; }
+  .done p { margin: 0; }
+  .wa { display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 999px; background: var(--orange); color: #111; font-weight: 800; text-decoration: none; }
+  @media (max-width: 767px) {
+    .zero { height: auto; flex-direction: column; align-items: center; }
+    .bubble { position: static; order: -1; margin-bottom: 8px; }
+    .glow { left: 50%; transform: translateX(-50%); width: 280px; height: 280px; }
+    .zero img { margin-left: 0; height: 280px; }
+    .card { padding: 36px 22px 28px; }
+  }
+</style>

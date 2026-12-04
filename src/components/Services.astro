@@ -1,0 +1,20 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+import ServiceCard from './ServiceCard.astro';
+---
+<section id="servicios">
+  <div class="container col">
+    <div class="head"><Eyebrow>Servicios</Eyebrow><h2 class="h2">No solo contenido: estrategia para canalizar la voz de tu marca.</h2></div>
+    <div class="cards">
+      <ServiceCard variant="orange" title="Creación y revitalización de marca" items={['Naming, logo e identidad', 'Voz, tono y mensajes', 'Rediseño de marcas cansadas']} cta="Quiero mi marca" />
+      <ServiceCard variant="cream" bend title="Estrategia y creación de contenido" items={['Estrategia y línea editorial', 'Grabación en tu oficina', 'Edición y publicación de reels']} cta="Quiero contenido" />
+      <ServiceCard variant="lime" title="Estrategia e implementación de ads" items={['Meta Ads y TikTok Ads', 'Resultados medibles', 'Costo por resultado razonable']} cta="Quiero ventas" />
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 64px 20px; }
+  .col { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 14px; max-width: 760px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; align-items: end; }
+</style>

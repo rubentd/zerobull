@@ -1,0 +1,51 @@
+---
+import Button from './ui/Button.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+---
+<section id="top">
+  <div class="container grid">
+    <div class="copy">
+      <Eyebrow>Agencia creativa para pymes · Santiago</Eyebrow>
+      <h1 class="display">Vemos muchos, pero <span class="hl">muchos</span> reels.</h1>
+      <p>Y sabemos lo que está de moda. Si no tienes tiempo para grabar o te da cringe, <strong>vamos a tu oficina, te grabamos, editamos y publicamos por ti.</strong></p>
+      <div class="actions">
+        <Button href="#postula" arrow>Postula tu marca</Button>
+        <Button href="#portafolio" variant="soft">Ver portafolio</Button>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="disc"></div>
+      <div class="mini a">▶ 48,2k</div>
+      <div class="mini b">▶ 21,7k</div>
+      <img src="/assets/zero/zero-director.webp" width="792" height="800" loading="eager" fetchpriority="high" alt="Zero, la mascota de zerøbull, como director con megáfono" />
+      <span class="sticker lime">Zero Bullshit</span>
+      <span class="sticker cream">sin cringe</span>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 48px 20px 64px; }
+  .grid { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+  .copy { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  h1 { font-size: clamp(56px, 8.4vw, 118px); }
+  p { margin: 0; max-width: 520px; font-size: 20px; line-height: 1.45; color: var(--ink-muted); }
+  p strong { color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .scene { flex: 1 1 420px; min-width: 0; position: relative; height: 560px; display: flex; justify-content: center; align-items: flex-end; }
+  .disc { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: min(470px, 92%); aspect-ratio: 1; border-radius: 50%; background: var(--orange); }
+  .scene img { position: relative; height: 520px; width: auto; object-fit: contain; filter: drop-shadow(0 20px 26px rgba(0,0,0,.55)); }
+  .mini { position: absolute; aspect-ratio: 9/16; border-radius: 22px; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-family: var(--font-mono); font-size: 11px; }
+  .a { top: 40px; left: 4%; width: 120px; background: var(--surface); color: var(--cream); transform: rotate(-8deg); }
+  .b { top: 120px; right: 2%; width: 104px; background: var(--peach); color: #111; transform: rotate(7deg); }
+  .sticker { position: absolute; padding: 8px 16px; border-radius: 999px; color: #111; font-weight: 900; font-stretch: 112%; font-size: 17px; }
+  .lime { top: 18px; right: 18%; background: var(--lime); transform: rotate(6deg); animation: wobble 3s ease-in-out infinite; }
+  .cream { bottom: 90px; left: 2%; background: var(--cream); transform: rotate(-5deg); }
+  @keyframes wobble { 50% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .lime { animation: none; } }
+  @media (max-width: 767px) {
+    .scene { height: 420px; }
+    .scene img { height: 390px; }
+    .disc { width: min(340px, 92%); }
+  }
+  @media (max-width: 479px) { .mini { display: none; } }
+</style>
