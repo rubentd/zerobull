@@ -2,7 +2,7 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,8 @@ env:
 
 jobs:
   deploy:
+    # Se omite hasta que existan las variables del repo (ver infra/README.md)
+    if: ${{ vars.S3_BUCKET != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

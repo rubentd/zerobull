@@ -13,7 +13,7 @@ Parameters:
     Default: rubentd/zerobull
   GitHubBranch:
     Type: String
-    Default: main
+    Default: master
   CreateGitHubOidcProvider:
     Type: String
     AllowedValues: ['true', 'false']

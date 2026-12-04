@@ -16,13 +16,14 @@ S3 privado + CloudFront (OAC) + ACM + Route 53. Todo en **us-east-1** (requisito
      --template-file infra/site.yaml --capabilities CAPABILITY_NAMED_IAM \
      --parameter-overrides HostedZoneId=<ZONE_ID>
    ```
+   La rama que puede desplegar es `master` (parámetro `GitHubBranch`).
    Si la cuenta ya tiene el proveedor OIDC de GitHub, agregar `CreateGitHubOidcProvider=false ExistingGitHubOidcProviderArn=<arn>`.
    El certificado se valida solo por DNS (10-30 min la primera vez).
 
 3. **Variables del repo en GitHub** (Settings → Secrets and variables → Actions → Variables), con los outputs del stack:
    `AWS_DEPLOY_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`.
 
-4. Cada push a `main` construye y publica el sitio e invalida CloudFront.
+4. Cada push a `master` construye y publica el sitio e invalida CloudFront.
 
 ## Notas
 - `www.zerobull.agency` redirige 301 al apex.
