@@ -11,8 +11,9 @@ import NumberedTile from './NumberedTile.astro';
     <div class="frame">
       <NumberedTile n="01" title="Vamos" text="A tu oficina, tu local o tu taller. Donde pasa la magia." image="/assets/zero/zero-waving.webp" alt="Zero saludando" w={574} h={800} bg="#111" numColor="#ddfe52" />
       <NumberedTile n="02" title="Grabamos" text="Decenas de clips en tendencia. Nosotros dirigimos, tú solo apareces." image="/assets/zero/zero-camera.webp" alt="Zero grabando con una cámara de cine" w={573} h={800} bg="#ec6342" numColor="#ddfe52" />
-      <NumberedTile n="03" title="Publicamos" text="Con estrategia y la voz de tu marca. Nada de contenido a lo loco." image="/assets/zero/zero-laptop.webp" alt="Zero editando en su laptop" w={728} h={800} bg="#f8cdb9" numColor="#ec6342" fit="width" />
-      <NumberedTile n="04" title="Medimos" text="Clientes y ventas reales. Números claros, cada mes." image="/assets/zero/zero-flexing.webp" alt="Zero sacando músculo" w={516} h={800} bg="#111" numColor="#ddfe52" />
+      <NumberedTile n="03" title="Editamos" text="Cortes, subtítulos y ritmo pensados para frenar el scroll. Tú no tocas nada." image="/assets/zero/zero-editing.webp" alt="Zero editando un video en su laptop" w={834} h={800} bg="#f8cdb9" numColor="#ec6342" fit="width" scale={118} />
+      <NumberedTile n="04" title="Publicamos" text="Con estrategia y la voz de tu marca en Instagram y TikTok. Nada de contenido a lo loco." image="/assets/zero/zero-phone.webp" alt="Zero publicando desde su celular en Instagram y TikTok" w={865} h={800} bg="#111" numColor="#ddfe52" fit="width" scale={106} />
+      <NumberedTile n="05" title="Medimos" text="Clientes y ventas reales. Números claros, cada mes." image="/assets/zero/zero-dashboard.webp" alt="Zero revisando el panel de métricas: ROAS, MRR y CAC" w={1169} h={800} bg="#ec6342" numColor="#ddfe52" fit="width" scale={100} />
     </div>
   </div>
 </section>
@@ -24,8 +25,10 @@ import NumberedTile from './NumberedTile.astro';
   .o { color: var(--orange-text); }
   .top p { margin: 0; max-width: 380px; color: var(--ink-muted); font-size: 18px; }
   .frame { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; padding: 14px; border-radius: 48px; background: var(--lime); color: #111; }
+  @media (min-width: 1024px) { .frame { grid-template-columns: repeat(5, 1fr); } }
   @media (max-width: 767px) {
     .frame { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; border-radius: 32px; }
+    .frame :global(.tile:last-child) { grid-column: 1 / -1; }
     .frame :global(.media) { height: 260px; }
     .frame :global(.num) { font-size: 84px; bottom: 24px; }
     .frame :global(.tab) { font-size: 17px; }

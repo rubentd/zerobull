@@ -1,10 +1,10 @@
 ---
-interface Props { n: string; title: string; text: string; image: string; alt: string; w: number; h: number; bg: string; numColor: string; fit?: 'height' | 'width' }
-const { n, title, text, image, alt, w, h, bg, numColor, fit = 'height' } = Astro.props;
+interface Props { n: string; title: string; text: string; image: string; alt: string; w: number; h: number; bg: string; numColor: string; fit?: 'height' | 'width'; scale?: number }
+const { n, title, text, image, alt, w, h, bg, numColor, fit = 'height', scale } = Astro.props;
 ---
 <div class="tile">
   <div class="media" style={`background:${bg}`}>
-    <img src={image} width={w} height={h} alt={alt} loading="lazy" class={fit} />
+    <img src={image} width={w} height={h} alt={alt} loading="lazy" class={fit} style={scale ? `width:${scale}%;max-width:none` : undefined} />
     <span class="num" style={`color:${numColor}`} aria-hidden="true">{n}</span>
   </div>
   <span class="tab"><span class="sr-only">{n}. </span>{title}</span>
