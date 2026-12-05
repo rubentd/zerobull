@@ -1,9 +1,12 @@
 ---
+import Icon from './ui/Icon.astro';
 interface Props { text: string; variant?: 'orange' | 'lime'; reverse?: boolean; tilt?: boolean }
 const { text, variant = 'orange', reverse = false, tilt = false } = Astro.props;
+// Los ítems se separan con ✱ en el texto; se dibuja el ícono asterisk de Iconoir en su lugar.
+const items = text.split('✱').map((t) => t.trim()).filter(Boolean);
 ---
 <div class:list={['wrap', variant, { tilt }]} aria-hidden="true">
-  <div class:list={['track', { reverse }]}><span>{text}&nbsp;</span><span>{text}&nbsp;</span></div>
+  <div class:list={['track', { reverse }]}>{[0, 1].map(() => <span class="set">{items.map((t) => <><span>{t}</span><Icon name="asterisk" size={34} stroke={2.6} /></>)}</span>)}</div>
 </div>
 <style>
   .wrap { color: #111; padding: 16px 0; overflow: hidden; }
@@ -12,6 +15,8 @@ const { text, variant = 'orange', reverse = false, tilt = false } = Astro.props;
   .tilt { transform: rotate(-2deg); margin: 0 -20px; }
   .track { display: flex; width: max-content; font-weight: 900; font-stretch: 112%; font-size: 34px; letter-spacing: -.03em; white-space: nowrap; gap: 28px; animation: mq 22s linear infinite; }
   .reverse { animation-direction: reverse; }
+  .set { display: flex; align-items: center; gap: 28px; padding-right: 28px; }
+  .set :global(svg) { flex: none; }
   @keyframes mq { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
 </style>
