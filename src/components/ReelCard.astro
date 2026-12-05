@@ -1,6 +1,6 @@
 ---
-interface Props { rubro: string; tag: string; title: string; views?: string; variant: 'orange' | 'surface' | 'peach' | 'lime'; image?: string; video?: string; poster?: string; featured?: boolean; href?: string; handle?: string }
-const { rubro, tag, title, views, variant, image, video, poster, featured = false, href, handle } = Astro.props;
+interface Props { rubro: string; tag: string; title: string; views?: string; variant: 'orange' | 'surface' | 'peach' | 'lime'; image?: string; video?: string; poster?: string; featured?: boolean; href?: string; handle?: string; slides?: string[]; sub?: string }
+const { rubro, tag, title, views, variant, image, video, poster, featured = false, href, handle, slides, sub } = Astro.props;
 ---
 <article class:list={['reel', variant, { featured }]} data-rubro={rubro}>
   {!handle && <span class:list={['tag', { dark: variant === 'peach' || variant === 'lime' }]}>{tag}</span>}
@@ -11,9 +11,19 @@ const { rubro, tag, title, views, variant, image, video, poster, featured = fals
     </span>
   )}
   {video && <video autoplay muted loop playsinline preload="metadata" poster={poster} src={video} aria-label={title}></video>}
-  {!video && !image && <span class="ph">[Reel en loop]</span>}
+  {slides && (
+    <div class="slides" data-slides aria-hidden="true">
+      {slides.map((src, i) => (
+        <div class:list={['slide', { on: i === 0 }]}>
+          <img class="bg" src={src} alt="" loading="lazy" width="720" height="900" />
+          <img class="fg" src={src} alt="" loading="lazy" width="720" height="900" />
+        </div>
+      ))}
+    </div>
+  )}
+  {!video && !image && !slides && <span class="ph">[Reel en loop]</span>}
   {image && <img src={image} width="493" height="800" alt="" aria-hidden="true" loading="lazy" />}
-  {!video && <div class:list={['info', { box: !!image }]}><p>{title}</p>{views && <span>▶ {views}</span>}</div>}
+  {!video && <div class:list={['info', { box: !!image || !!slides }]}><p>{title}</p>{sub && <small>{sub}</small>}{views && <span>▶ {views}</span>}</div>}
   {href && <a class="cover" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title} (abre el reel en Instagram)`}></a>}
 </article>
 <style>
@@ -27,11 +37,20 @@ const { rubro, tag, title, views, variant, image, video, poster, featured = fals
   .ig svg { flex: none; } .ig span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
   .reel:has(.cover) { cursor: pointer; }
+  .slides { position: absolute; inset: 0; background: #111; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+  .slide.on { opacity: 1; }
+  .slide img { position: absolute; left: 0; width: 100%; max-width: none; transform: none; }
+  .slide .bg { top: 0; height: 100%; object-fit: cover; filter: blur(22px) saturate(1.1); transform: scale(1.15); }
+  .slide .fg { top: 50%; height: auto; transform: translateY(-50%); }
+  .info.box p { font-size: 14px; line-height: 1.15; }
+  .info small { display: block; font-size: 11px; line-height: 1.2; margin-top: 3px; color: var(--on-pastel-muted); }
   .ph { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 30px; text-align: center; padding: 20px; }
   video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 78%; width: auto; }
   .info { position: absolute; left: 16px; right: 16px; bottom: 16px; }
   .info p { margin: 0; font-weight: 800; }
   .info span { font-family: var(--font-mono); font-size: 13px; }
-  .box { background: rgba(252,241,222,.9); border-radius: 18px; padding: 10px 12px; }
+  .box { color: #111; background: rgba(252,241,222,.95); border-radius: 18px; padding: 10px 12px; }
+  @media (max-width: 767px) { .info.box p { font-size: 12px; } .info small { display: none; } }
 </style>

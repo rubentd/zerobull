@@ -1,6 +1,7 @@
 ---
 import Eyebrow from './ui/Eyebrow.astro';
 import ReelCard from './ReelCard.astro';
+const wrapped = Array.from({ length: 10 }, (_, i) => `/assets/reels/wrapped/${String(i + 1).padStart(2, '0')}.webp`);
 const filters = [['todos', 'Todos'], ['salud', 'Salud y estética'], ['comercio', 'Comercio'], ['servicios', 'Servicios']];
 ---
 <section id="portafolio">
@@ -14,7 +15,7 @@ const filters = [['todos', 'Todos'], ['salud', 'Salud y estética'], ['comercio'
     <!-- PLACEHOLDERS: reels, rubros y vistas pendientes. data-rubro es provisional. -->
     <div class="reels">
       <ReelCard rubro="salud" variant="orange" featured tag="TERAPIAS A MANO" title="“Dice que vio un reel tuyo”" video="/assets/reels/te-busca-un-cliente.mp4" poster="/assets/reels/te-busca-un-cliente-poster.webp" href="https://www.instagram.com/p/Dgh04iMSFHK/" handle="@terapiasamano" />
-      <ReelCard rubro="comercio" variant="surface" tag="[RUBRO]" title="[Título del reel]" views="[vistas]" />
+      <ReelCard rubro="servicios" variant="surface" tag="TENDENCIAS" title="Seguimos las tendencias del momento" sub="Qubitsuite Wrapped, inspirado en Spotify Wrapped" slides={wrapped} href="https://www.instagram.com/p/DgdwqHDn_fj/" handle="@qubitsuite" />
       <ReelCard rubro="servicios" variant="peach" tag="[RUBRO]" title="Detrás de cámara" views="[vistas]" image="/assets/zero/zero-beanie.webp" />
       <ReelCard rubro="comercio" variant="lime" tag="[RUBRO]" title="[Título del reel]" views="[vistas]" />
     </div>
@@ -43,6 +44,17 @@ const filters = [['todos', 'Todos'], ['salud', 'Salud y estética'], ['comercio'
       videos.forEach((v) => io.observe(v));
     }
   }
+  // Carrusel: cambia de lámina cada 2,4 s mientras está visible; con reduced motion queda la primera.
+  document.querySelectorAll<HTMLElement>('[data-slides]').forEach((box) => {
+    const slides = box.querySelectorAll<HTMLElement>('.slide');
+    if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0, timer: number | undefined;
+    const show = () => { slides[i].classList.remove('on'); i = (i + 1) % slides.length; slides[i].classList.add('on'); };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = window.setInterval(show, 2400);
+    }).observe(box);
+  });
 </script>
 <style>
   section { padding: 64px 20px 80px; }
