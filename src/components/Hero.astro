@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 import Button from './ui/Button.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 ---
@@ -15,8 +16,8 @@ import Eyebrow from './ui/Eyebrow.astro';
     </div>
     <div class="scene">
       <div class="disc"></div>
-      <div class="mini a">▶ 48,2k</div>
-      <div class="mini b">▶ 21,7k</div>
+      <div class="mini a"><span class="v"><Icon name="play" size={14} /> 48,2k</span></div>
+      <div class="mini b"><span class="v"><Icon name="play" size={14} /> 21,7k</span></div>
       <img src="/assets/zero/zero-director.webp" width="792" height="800" loading="eager" fetchpriority="high" alt="Zero, la mascota de zerøbull, como director con megáfono" />
       <span class="sticker lime">Zero Bullshit</span>
       <span class="sticker cream">sin cringe</span>
@@ -34,6 +35,7 @@ import Eyebrow from './ui/Eyebrow.astro';
   .scene { flex: 1 1 420px; min-width: 0; position: relative; height: 560px; display: flex; justify-content: center; align-items: flex-end; }
   .disc { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: min(470px, 92%); aspect-ratio: 1; border-radius: 50%; background: var(--orange); }
   .scene img { position: relative; height: 520px; width: auto; object-fit: contain; filter: drop-shadow(0 20px 26px rgba(0,0,0,.55)); }
+  .v { display: inline-flex; align-items: center; gap: 4px; }
   .mini { position: absolute; aspect-ratio: 9/16; border-radius: 22px; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-family: var(--font-mono); font-size: 11px; }
   .a { top: 40px; left: 4%; width: 120px; background: var(--surface); color: var(--cream); transform: rotate(-8deg); }
   .b { top: 120px; right: 2%; width: 104px; background: var(--peach); color: #111; transform: rotate(7deg); }

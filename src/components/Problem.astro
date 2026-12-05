@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 ---
 <section>
@@ -6,15 +7,15 @@ import Eyebrow from './ui/Eyebrow.astro';
     <div class="head"><Eyebrow>El problema</Eyebrow><h2 class="h2">Sabes que tienes que estar en redes. Pero…</h2></div>
     <div class="cards">
       <div class="card peach">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        <Icon name="clock" size={44} stroke={1.6} style="color:#111" />
         <div><h3>No tienes tiempo.</h3><p class="dim">Tu negocio no se atiende solo. Grabar, editar y publicar es otro trabajo completo.</p></div>
       </div>
       <div class="card orange bend">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5M9 9.5h.01M15 9.5h.01" /></svg>
+        <Icon name="emoji-sad" size={44} stroke={1.6} style="color:#111" />
         <div><h3>Te da cringe grabarte.</h3><p>Hablarle a una cámara no es para todos. Tranquilo: para eso estamos nosotros.</p></div>
       </div>
       <div class="card dark">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ec6342" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 6M20 15v-5" /></svg>
+        <Icon name="graph-down" size={44} stroke={1.6} style="color:#ec6342" />
         <div class="txt"><h3>Y lo que publicas no vende.</h3><p class="muted">Likes no pagan cuentas. Clientes sí.</p></div>
         <img src="/assets/zero/zero-profile.webp" width="703" height="800" alt="" aria-hidden="true" loading="lazy" />
       </div>

@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 interface Props { title: string; items: string[]; cta: string; variant: 'orange' | 'cream' | 'lime'; bend?: boolean }
 const { title, items, cta, variant, bend = false } = Astro.props;
 ---
@@ -6,7 +7,7 @@ const { title, items, cta, variant, bend = false } = Astro.props;
   <h3>{title}</h3>
   <ul>{items.map((i) => <li>ø {i}</li>)}</ul>
   <span class="cta">{cta}
-    <span class="circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+    <span class="circle"><Icon name="arrow-up-right" size={24} stroke={2} /></span>
   </span>
 </a>
 <style>
