@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 import { site } from '../data/site';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
@@ -19,7 +20,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     <div class="card" data-form-card>
       <span class="sticker">solo buen fit</span>
       <form data-endpoint={endpoint} novalidate>
-        <h3>Postula tu marca</h3>
+        <h3>Conversemos</h3>
         <div class="field"><label for="business">Nombre de tu negocio</label>
           <input id="business" name="business" type="text" required placeholder="Ferretería Don Pepe" autocomplete="organization" aria-describedby="e-business" />
           <span class="err" id="e-business" data-msg="Cuéntanos cómo se llama tu negocio" role="alert"></span></div>
@@ -36,8 +37,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
           <input id="whatsapp" name="whatsapp" type="tel" required placeholder="+56 9" autocomplete="tel" aria-describedby="e-whatsapp" />
           <span class="err" id="e-whatsapp" data-msg="Necesitamos tu WhatsApp para responderte" role="alert"></span></div>
         <p class="err form-err" data-form-error role="alert" hidden></p>
-        <button type="submit" class="submit">Postular
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></button>
+        <button type="submit" class="submit">Enviar
+          <Icon name="arrow-up-right" size={24} stroke={2} /></button>
         <p class="note">Te respondemos en {site.responseTime}, con un sí o un no honesto.</p>
       </form>
       <div class="done" data-done hidden tabindex="-1">
@@ -85,7 +86,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
       done.hidden = false;
       done.focus();
     } catch {
-      formErr.textContent = 'No pudimos enviar tu postulación. Inténtalo de nuevo o escríbenos por WhatsApp.';
+      formErr.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.';
       formErr.hidden = false;
       btn.disabled = false;
     }

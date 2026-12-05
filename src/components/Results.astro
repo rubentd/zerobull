@@ -1,9 +1,10 @@
 ---
+import Icon from './ui/Icon.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 const goals = [
-  ['Compra', 'Anuncios pensados para que te compren: en tu tienda online, tu local o por mensaje.'],
-  ['Engagement', 'Más interacción con tu marca: likes, comentarios, compartidos y seguidores nuevos.'],
-  ['Leads', 'Personas interesadas que te escriben, llenan un formulario o piden una cotización.'],
+  ['Compra', 'shopping-bag', 'Anuncios pensados para que te compren: en tu tienda online, tu local o por mensaje.'],
+  ['Engagement', 'heart', 'Más interacción con tu marca: likes, comentarios, compartidos y seguidores nuevos.'],
+  ['Leads', 'user-plus', 'Personas interesadas que te escriben, llenan un formulario o piden una cotización.'],
 ];
 ---
 <section id="resultados">
@@ -29,7 +30,7 @@ const goals = [
         <span class="label">OBJETIVOS DE CAMPAÑA</span>
         <span class="name">¿Qué quieres lograr? Elegimos el objetivo y medimos según eso.</span>
         <ul>
-          {goals.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+          {goals.map(([t, ic, d]) => <li><Icon name={ic} size={30} stroke={1.6} /><strong>{t}</strong><span>{d}</span></li>)}
         </ul>
       </div>
     </div>

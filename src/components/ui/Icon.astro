@@ -1,0 +1,8 @@
+---
+import { icons } from './icons';
+interface Props { name: string; size?: number; stroke?: number; class?: string; style?: string }
+const { name, size = 24, stroke = 1.5, class: cls, style } = Astro.props;
+const inner = icons[name];
+if (!inner) throw new Error(`Icono desconocido: ${name}`);
+---
+<svg class={cls} style={style} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke-width={stroke} aria-hidden="true" focusable="false" set:html={inner} />
