@@ -1,13 +1,20 @@
 ---
-interface Props { rubro: string; tag: string; title: string; views: string; variant: 'orange' | 'surface' | 'peach' | 'lime'; image?: string; video?: string; poster?: string; featured?: boolean }
-const { rubro, tag, title, views, variant, image, video, poster, featured = false } = Astro.props;
+interface Props { rubro: string; tag: string; title: string; views?: string; variant: 'orange' | 'surface' | 'peach' | 'lime'; image?: string; video?: string; poster?: string; featured?: boolean; href?: string; handle?: string }
+const { rubro, tag, title, views, variant, image, video, poster, featured = false, href, handle } = Astro.props;
 ---
 <article class:list={['reel', variant, { featured }]} data-rubro={rubro}>
-  <span class:list={['tag', { dark: variant === 'peach' || variant === 'lime' }]}>{tag}</span>
+  {!handle && <span class:list={['tag', { dark: variant === 'peach' || variant === 'lime' }]}>{tag}</span>}
+  {handle && (
+    <span class="ig">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></svg>
+      <span>{handle}</span>
+    </span>
+  )}
   {video && <video autoplay muted loop playsinline preload="metadata" poster={poster} src={video} aria-label={title}></video>}
   {!video && !image && <span class="ph">[Reel en loop]</span>}
   {image && <img src={image} width="493" height="800" alt="" aria-hidden="true" loading="lazy" />}
-  <div class:list={['info', { box: !!image }]}><p>{title}</p><span>▶ {views}</span></div>
+  {!video && <div class:list={['info', { box: !!image }]}><p>{title}</p>{views && <span>▶ {views}</span>}</div>}
+  {href && <a class="cover" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title} (abre el reel en Instagram)`}></a>}
 </article>
 <style>
   .reel { position: relative; aspect-ratio: 9/16; border-radius: 32px; overflow: hidden; color: #111; }
@@ -16,6 +23,10 @@ const { rubro, tag, title, views, variant, image, video, poster, featured = fals
   .featured { box-shadow: var(--shadow-float); }
   .tag { position: absolute; top: 14px; left: 14px; z-index: 1; padding: 5px 12px; border-radius: 999px; background: var(--cream); color: #111; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
   .tag.dark { background: #111; color: var(--cream); }
+  .ig { position: absolute; top: 14px; left: 14px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 28px); padding: 5px 12px 5px 8px; border-radius: 999px; background: rgba(17,17,17,.72); backdrop-filter: blur(6px); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+  .ig svg { flex: none; } .ig span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+  .reel:has(.cover) { cursor: pointer; }
   .ph { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 30px; text-align: center; padding: 20px; }
   video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 78%; width: auto; }
