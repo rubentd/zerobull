@@ -8,7 +8,7 @@ export const site = {
   whatsapp: { display: '[+56 9 XXXX XXXX]', link: 'https://wa.me/[NUMERO]' },
   address: 'Badajoz 100, of. 1014, Las Condes, Región Metropolitana',
   responseTime: '[48 h]', // PLACEHOLDER
-  budgets: ['[Rango 1]', '[Rango 2]', '[Rango 3]'], // PLACEHOLDER
+  budgets: ['$100.000 a $250.000 CLP', '$250.000 a $500.000 CLP', '$500.000 a $1.000.000 CLP', '$1.000.000+ CLP'],
 };
 
 export const industries = [
