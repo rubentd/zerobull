@@ -10,10 +10,10 @@ const wrapped = Array.from({ length: 10 }, (_, i) => `/assets/reels/wrapped/${St
     </div>
     <!-- PLACEHOLDERS: reels, rubros y vistas pendientes. data-rubro es provisional. -->
     <div class="reels">
-      <ReelCard rubro="salud" variant="orange" featured tag="TERAPIAS A MANO" title="“Dice que vio un reel tuyo”" video="/assets/reels/te-busca-un-cliente.mp4" poster="/assets/reels/te-busca-un-cliente-poster.webp" href="https://www.instagram.com/p/Dgh04iMSFHK/" handle="@terapiasamano" />
-      <ReelCard rubro="servicios" variant="surface" tag="TENDENCIAS" title="Seguimos las tendencias del momento" sub="Qubitsuite Wrapped, inspirado en Spotify Wrapped" slides={wrapped} href="https://www.instagram.com/p/DgdwqHDn_fj/" handle="@qubitsuite" />
-      <ReelCard rubro="servicios" variant="surface" tag="ANIMACIONES" title="Animaciones ilustrativas" sub="En el estilo que mejor ilustre tu marca y tu mensaje" video="/assets/reels/animacion-senales-depresion.mp4" poster="/assets/reels/animacion-senales-depresion-poster.webp" href="https://www.instagram.com/reel/DfxQ7ZGSFxt/" handle="@terapiasamano" />
-      <ReelCard rubro="servicios" variant="lime" tag="ADS" title="¿No quieres aparecer en cámara?" sub="También tenemos expert@s en contenidos UGC para grabar por ti" video="/assets/reels/ad-qubitsuite.mp4" poster="/assets/reels/ad-qubitsuite-poster.webp" href="https://www.instagram.com/p/DHWvRR0SyMZ/" handle="@qubitsuite" />
+      <ReelCard rubro="salud" variant="orange" featured tags={['TENDENCIAS', 'HUMOR']} title="“Dice que vio un reel tuyo”" video="/assets/reels/te-busca-un-cliente.mp4" poster="/assets/reels/te-busca-un-cliente-poster.webp" />
+      <ReelCard rubro="servicios" variant="surface" tags={['TENDENCIAS', 'CARRUSEL']} title="Seguimos las tendencias del momento" sub="Qubitsuite Wrapped, inspirado en Spotify Wrapped" slides={wrapped} />
+      <ReelCard rubro="servicios" variant="surface" tags={['ANIMACIÓN']} title="Animaciones ilustrativas" sub="En el estilo que mejor ilustre tu marca y tu mensaje" video="/assets/reels/animacion-senales-depresion.mp4" poster="/assets/reels/animacion-senales-depresion-poster.webp" />
+      <ReelCard rubro="servicios" variant="lime" tags={['UGC', 'ADS']} title="¿No quieres aparecer en cámara?" sub="También tenemos expert@s en contenidos UGC para grabar por ti" video="/assets/reels/ad-qubitsuite.mp4" poster="/assets/reels/ad-qubitsuite-poster.webp" />
     </div>
   </div>
 </section>
