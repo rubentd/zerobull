@@ -1,16 +1,10 @@
 ---
 import Icon from './ui/Icon.astro';
-interface Props { rubro: string; tag: string; title: string; views?: string; variant: 'orange' | 'surface' | 'peach' | 'lime'; image?: string; video?: string; poster?: string; featured?: boolean; href?: string; handle?: string; slides?: string[]; sub?: string }
-const { rubro, tag, title, views, variant, image, video, poster, featured = false, href, handle, slides, sub } = Astro.props;
+interface Props { rubro: string; tags: string[]; title: string; views?: string; variant: 'orange' | 'surface' | 'peach' | 'lime'; image?: string; video?: string; poster?: string; featured?: boolean; href?: string; slides?: string[]; sub?: string }
+const { rubro, tags, title, views, variant, image, video, poster, featured = false, href, slides, sub } = Astro.props;
 ---
 <article class:list={['reel', variant, { featured }]} data-rubro={rubro}>
-  {!handle && <span class:list={['tag', { dark: variant === 'peach' || variant === 'lime' }]}>{tag}</span>}
-  {handle && (
-    <span class="ig">
-      <Icon name="instagram" size={16} stroke={1.8} />
-      <span>{handle}</span>
-    </span>
-  )}
+  <div class="tags">{tags.map((t) => <span class:list={['tag', { dark: variant === 'peach' || variant === 'lime' }]}>{t}</span>)}</div>
   {video && <video autoplay muted loop playsinline preload="metadata" poster={poster} src={video} aria-label={title}></video>}
   {slides && (
     <div class="slides" data-slides aria-hidden="true">
@@ -32,10 +26,12 @@ const { rubro, tag, title, views, variant, image, video, poster, featured = fals
   .reel[hidden] { display: none; }
   .orange { background: var(--orange); } .surface { background: var(--surface); color: var(--cream); } .peach { background: var(--peach); } .lime { background: var(--lime); }
   .featured { box-shadow: var(--shadow-float); }
-  .tag { position: absolute; top: 14px; left: 14px; z-index: 1; padding: 5px 12px; border-radius: 999px; background: var(--cream); color: #111; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+  .tags { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { flex: none; white-space: nowrap; }
+  @media (max-width: 767px) { .tags { right: 0; flex-wrap: nowrap; overflow-x: auto; padding-right: 14px; scrollbar-width: none; } .tags::-webkit-scrollbar { display: none; } }
+  .tag { padding: 5px 12px; border-radius: 999px; background: var(--cream); color: #111; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
   .tag.dark { background: #111; color: var(--cream); }
-  .ig { position: absolute; top: 14px; left: 14px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 28px); padding: 5px 12px 5px 8px; border-radius: 999px; background: rgba(17,17,17,.72); backdrop-filter: blur(6px); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
-  .ig :global(svg) { flex: none; } .views { display: inline-flex; align-items: center; gap: 4px; } .ig span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .views { display: inline-flex; align-items: center; gap: 4px; }
   .cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
   .reel:has(.cover) { cursor: pointer; }
   .slides { position: absolute; inset: 0; background: #111; }
