@@ -4,8 +4,8 @@ export const site = {
   url: 'https://zerobull.agency',
   instagram: 'https://instagram.com/zerobull.agency',
   tiktok: 'https://www.tiktok.com/@zerobull.agency',
-  // PLACEHOLDER: completar número real (formato wa.me: solo dígitos, con código de país).
-  whatsapp: { display: '[+56 9 XXXX XXXX]', link: 'https://wa.me/[NUMERO]' },
+  // Formato wa.me: solo dígitos, con código de país.
+  whatsapp: { display: '+56 9 8263 6846', link: 'https://wa.me/56982636846' },
   address: 'Badajoz 100, of. 1014, Las Condes, Región Metropolitana',
   responseTime: '[48 h]', // PLACEHOLDER
   budgets: ['$100.000 a $250.000 CLP', '$250.000 a $500.000 CLP', '$500.000 a $1.000.000 CLP', '$1.000.000+ CLP'],
