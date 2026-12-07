@@ -24,7 +24,7 @@ const { rubro, tag, title, views, variant, image, video, poster, featured = fals
   )}
   {!video && !image && !slides && <span class="ph">[Reel en loop]</span>}
   {image && <img src={image} width="493" height="800" alt="" aria-hidden="true" loading="lazy" />}
-  {!video && <div class:list={['info', { box: !!image || !!slides }]}><p>{title}</p>{sub && <small>{sub}</small>}{views && <span class="views"><Icon name="play" size={12} /> {views}</span>}</div>}
+  {(!video || sub) && <div class:list={['info', { box: !!image || !!slides || !!video }]}><p>{title}</p>{sub && <small>{sub}</small>}{views && <span class="views"><Icon name="play" size={12} /> {views}</span>}</div>}
   {href && <a class="cover" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title} (abre el reel en Instagram)`}></a>}
 </article>
 <style>
