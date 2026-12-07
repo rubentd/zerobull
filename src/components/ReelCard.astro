@@ -27,6 +27,8 @@ const { rubro, tags, title, views, variant, image, video, poster, featured = fal
   .orange { background: var(--orange); } .surface { background: var(--surface); color: var(--cream); } .peach { background: var(--peach); } .lime { background: var(--lime); }
   .featured { box-shadow: var(--shadow-float); }
   .tags { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { flex: none; white-space: nowrap; }
+  @media (max-width: 767px) { .tags { right: 0; flex-wrap: nowrap; overflow-x: auto; padding-right: 14px; scrollbar-width: none; } .tags::-webkit-scrollbar { display: none; } }
   .tag { padding: 5px 12px; border-radius: 999px; background: var(--cream); color: #111; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
   .tag.dark { background: #111; color: var(--cream); }
   .views { display: inline-flex; align-items: center; gap: 4px; }

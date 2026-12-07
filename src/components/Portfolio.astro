@@ -6,7 +6,7 @@ const wrapped = Array.from({ length: 10 }, (_, i) => `/assets/reels/wrapped/${St
 <section id="portafolio">
   <div class="container col">
     <div class="top">
-      <div class="head"><Eyebrow>Portafolio</Eyebrow><h2 class="h2">Reels que <span class="hl">atraen</span>. Ads que <span class="hl">venden</span>.</h2></div>
+      <div class="head"><Eyebrow>Portafolio</Eyebrow><h2 class="h2">Reels que <span class="hl">atraen</span>.<br class="br-m" /> Ads que <span class="hl">venden</span>.</h2></div>
     </div>
     <!-- PLACEHOLDERS: reels, rubros y vistas pendientes. data-rubro es provisional. -->
     <div class="reels">
@@ -45,8 +45,11 @@ const wrapped = Array.from({ length: 10 }, (_, i) => `/assets/reels/wrapped/${St
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
   .head { display: flex; flex-direction: column; gap: 14px; }
   .head .h2 { white-space: nowrap; font-size: clamp(14px, calc(5vw - 2px), 64px); }
+  .br-m { display: none; }
   .reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
   @media (max-width: 767px) {
+    .head .h2 { font-size: clamp(24px, 7.6vw, 52px); }
+    .br-m { display: inline; }
     .reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; }
     .reels :global(.reel) { flex: 0 0 46vw; scroll-snap-align: start; }
   }
