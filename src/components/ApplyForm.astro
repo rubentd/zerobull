@@ -21,9 +21,12 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
       <span class="sticker">solo buen fit</span>
       <form data-endpoint={endpoint} novalidate>
         <h3>Conversemos</h3>
-        <div class="field"><label for="business">Nombre de tu negocio</label>
-          <input id="business" name="business" type="text" required placeholder="Ferretería Don Pepe" autocomplete="organization" aria-describedby="e-business" />
-          <span class="err" id="e-business" data-msg="Cuéntanos cómo se llama tu negocio" role="alert"></span></div>
+        <div class="field"><label for="fullName">Tu nombre</label>
+          <input id="fullName" name="fullName" type="text" required placeholder="María Pérez" autocomplete="name" aria-describedby="e-fullName" />
+          <span class="err" id="e-fullName" data-msg="Cuéntanos cómo te llamas" role="alert"></span></div>
+        <div class="field"><label for="organizationName">Nombre de tu negocio</label>
+          <input id="organizationName" name="organizationName" type="text" required placeholder="Ferretería Don Pepe" autocomplete="organization" aria-describedby="e-organizationName" />
+          <span class="err" id="e-organizationName" data-msg="Cuéntanos cómo se llama tu negocio" role="alert"></span></div>
         <div class="field"><label for="instagram">Instagram</label>
           <input id="instagram" name="instagram" type="text" required placeholder="@tunegocio" aria-describedby="e-instagram" />
           <span class="err" id="e-instagram" data-msg="Necesitamos tu Instagram para ver tu marca" role="alert"></span></div>
@@ -33,9 +36,9 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
           <div class="field"><label for="budget">Presupuesto mensual</label>
             <select id="budget" name="budget">{site.budgets.map((b) => <option>{b}</option>)}</select></div>
         </div>
-        <div class="field"><label for="whatsapp">WhatsApp</label>
-          <input id="whatsapp" name="whatsapp" type="tel" required placeholder="+56 9" autocomplete="tel" aria-describedby="e-whatsapp" />
-          <span class="err" id="e-whatsapp" data-msg="Necesitamos tu WhatsApp para responderte" role="alert"></span></div>
+        <div class="field"><label for="phone">WhatsApp</label>
+          <input id="phone" name="phone" type="tel" required placeholder="+56 9" autocomplete="tel" aria-describedby="e-phone" />
+          <span class="err" id="e-phone" data-msg="Necesitamos tu WhatsApp para responderte" role="alert"></span></div>
         <p class="err form-err" data-form-error role="alert" tabindex="-1" hidden></p>
         <button type="submit" class="submit">Enviar
           <Icon name="arrow-up-right" size={24} stroke={2} /></button>
