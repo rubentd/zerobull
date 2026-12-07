@@ -2,7 +2,7 @@
 import Icon from './ui/Icon.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 import { site } from '../data/site';
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
 ---
 <section id="postula">
   <div class="container row">
@@ -36,16 +36,15 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
         <div class="field"><label for="whatsapp">WhatsApp</label>
           <input id="whatsapp" name="whatsapp" type="tel" required placeholder="+56 9" autocomplete="tel" aria-describedby="e-whatsapp" />
           <span class="err" id="e-whatsapp" data-msg="Necesitamos tu WhatsApp para responderte" role="alert"></span></div>
-        <p class="err form-err" data-form-error role="alert" hidden></p>
+        <p class="err form-err" data-form-error role="alert" tabindex="-1" hidden></p>
         <button type="submit" class="submit">Enviar
           <Icon name="arrow-up-right" size={24} stroke={2} /></button>
         <p class="note">Te respondemos en {site.responseTime}, con un sí o un no honesto.</p>
       </form>
       <div class="done" data-done hidden tabindex="-1">
         <img src="/assets/zero/zero-thumbs-up.webp" width="462" height="800" alt="Zero con el pulgar arriba" loading="lazy" />
-        <h3>¡Recibido!</h3>
-        <p>Revisamos tu marca y te respondemos por WhatsApp con un sí o un no honesto.</p>
-        <a class="wa" href={site.whatsapp.link}>Escríbenos por WhatsApp</a>
+        <h3>¡Enviado!</h3>
+        <p>Pronto nos contactaremos.</p>
       </div>
     </div>
   </div>
@@ -80,15 +79,20 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     const btn = form.querySelector<HTMLButtonElement>('.submit')!;
     btn.disabled = true;
     try {
-      const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), source: 'zerobull.agency' }),
+      });
       if (!res.ok) throw new Error(String(res.status));
       form.hidden = true;
       done.hidden = false;
       done.focus();
     } catch {
-      formErr.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.';
+      formErr.textContent = 'No pudimos enviar tu postulación. Inténtalo de nuevo o escríbenos por WhatsApp.';
       formErr.hidden = false;
       btn.disabled = false;
+      formErr.focus();
     }
   });
 </script>
@@ -122,7 +126,6 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
   .done { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
   .done img { height: 220px; width: auto; }
   .done p { margin: 0; }
-  .wa { display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 999px; background: var(--orange); color: #111; font-weight: 800; text-decoration: none; }
   @media (max-width: 767px) {
     .zero { height: auto; flex-direction: column; align-items: center; }
     .bubble { position: static; order: -1; margin-bottom: 8px; }
