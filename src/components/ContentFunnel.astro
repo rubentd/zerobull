@@ -3,17 +3,17 @@ import Eyebrow from './ui/Eyebrow.astro';
 // Embudo: las 6 etapas del customer journey agrupadas en TOFU, MOFU y BOFU.
 const groups = [
   {
-    key: 'TOFU', name: 'Que te descubran', q: '¿Qué problema tengo?',
+    key: 'TOFU', full: 'Top of the funnel', name: 'Que te descubran', q: '¿Qué problema tengo?',
     stages: [{ n: 'Conciencia', c: 'var(--lime)' }, { n: 'Descubrimiento', c: '#c6e43f' }],
     items: ['Reels en tendencia', 'Humor y memes de tu rubro', 'Animaciones que explican'],
   },
   {
-    key: 'MOFU', name: 'Que te prefieran', q: '¿Por qué tú y no otro?',
+    key: 'MOFU', full: 'Middle of the funnel', name: 'Que te prefieran', q: '¿Por qué tú y no otro?',
     stages: [{ n: 'Evaluación', c: 'var(--orange)' }, { n: 'Intención', c: 'var(--orange-press)' }],
     items: ['Carruseles educativos', 'Detrás de cámaras', 'Tips y mitos de experto'],
   },
   {
-    key: 'BOFU', name: 'Que te compren (y vuelvan)', q: '¿Por qué comprar ahora?',
+    key: 'BOFU', full: 'Bottom of the funnel', name: 'Que te compren (y vuelvan)', q: '¿Por qué comprar ahora?',
     stages: [{ n: 'Compra', c: 'var(--peach)' }, { n: 'Lealtad', c: 'var(--cream)' }],
     items: ['Ads con oferta clara', 'Testimonios y casos reales', 'UGC y contenido para clientes'],
   },
@@ -31,7 +31,7 @@ const STEP = 4;
       {groups.map((g, gi) => (
         <li class="row">
           <div class="side q">
-            <span class="key">{g.key}</span>
+            <span class="key">{g.key}<small>{g.full}</small></span>
             <span class="ask">Responde<br /><strong>“{g.q}”</strong></span>
           </div>
           <div class="cone">
@@ -60,6 +60,7 @@ const STEP = 4;
   .side { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: var(--radius-md); background: var(--surface); height: 100%; justify-content: center; }
   .q { text-align: right; align-items: flex-end; }
   .key { font-weight: 900; font-stretch: 112%; font-size: clamp(36px, 4vw, 56px); line-height: .9; letter-spacing: -.04em; color: var(--lime); }
+  .key small { display: block; white-space: nowrap; margin-top: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; font-stretch: 100%; letter-spacing: .1em; line-height: 1.2; text-transform: uppercase; color: var(--ink-muted); }
   .row:nth-child(2) .key { color: var(--orange); }
   .row:nth-child(3) .key { color: var(--peach); }
   .ask { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-muted); text-transform: uppercase; }
