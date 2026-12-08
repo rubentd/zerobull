@@ -1,0 +1,80 @@
+---
+import Eyebrow from './ui/Eyebrow.astro';
+// Embudo: las 6 etapas del customer journey agrupadas en TOFU, MOFU y BOFU.
+const groups = [
+  {
+    key: 'TOFU', full: 'Top of the funnel', name: 'Que te descubran', q: '¿Qué problema tengo?',
+    stages: [{ n: 'Conciencia', c: 'var(--lime)' }, { n: 'Descubrimiento', c: '#c6e43f' }],
+    items: ['Reels en tendencia', 'Humor y memes de tu rubro', 'Animaciones que explican'],
+  },
+  {
+    key: 'MOFU', full: 'Middle of the funnel', name: 'Que te prefieran', q: '¿Por qué tú y no otro?',
+    stages: [{ n: 'Evaluación', c: 'var(--orange)' }, { n: 'Intención', c: 'var(--orange-press)' }],
+    items: ['Carruseles educativos', 'Detrás de cámaras', 'Tips y mitos de experto'],
+  },
+  {
+    key: 'BOFU', full: 'Bottom of the funnel', name: 'Que te compren (y vuelvan)', q: '¿Por qué comprar ahora?',
+    stages: [{ n: 'Compra', c: 'var(--peach)' }, { n: 'Lealtad', c: 'var(--cream)' }],
+    items: ['Ads con oferta clara', 'Testimonios y casos reales', 'UGC y contenido para clientes'],
+  },
+];
+// Cada franja se angosta 4 % por lado respecto a la anterior.
+const STEP = 4;
+---
+<section id="etapas">
+  <div class="container col">
+    <div class="top">
+      <div class="head"><Eyebrow>Estrategia</Eyebrow><h2 class="h2">Que te <span class="hl">descubran</span>, te <span class="hl">elijan</span> y te vuelvan a comprar.</h2></div>
+      <p>Un reel viral no basta. Creamos contenido para cada momento del cliente: desde que te descubre hasta que te vuelve a comprar.</p>
+    </div>
+    <ol class="funnel">
+      {groups.map((g, gi) => (
+        <li class="row">
+          <div class="side q">
+            <span class="key">{g.key}</span>
+            <span class="ask">{g.full}<br /><strong>“{g.q}”</strong></span>
+          </div>
+          <div class="cone">
+            {g.stages.map((s, si) => {
+              const i = gi * 2 + si, a = i * STEP, b = (i + 1) * STEP;
+              return <span class="slice" style={`background:${s.c};clip-path:polygon(${a}% 0,${100 - a}% 0,${100 - b}% 100%,${b}% 100%)`}>{s.n}</span>;
+            })}
+          </div>
+          <div class="side c">
+            <span class="name">{g.name}</span>
+            <ul>{g.items.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  section { padding: 64px 20px; }
+  .col { display: flex; flex-direction: column; gap: 32px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+  .head { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+  .top p { margin: 0; max-width: 400px; color: var(--ink-muted); font-size: 18px; }
+  .funnel { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .row { display: grid; grid-template-columns: 1fr minmax(0, 1.4fr) 1fr; gap: 20px; align-items: center; }
+  .side { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: var(--radius-md); background: var(--surface); height: 100%; justify-content: center; }
+  .q { text-align: right; align-items: flex-end; }
+  .key { font-weight: 900; font-stretch: 112%; font-size: clamp(36px, 4vw, 56px); line-height: .9; letter-spacing: -.04em; color: var(--lime); }
+  .row:nth-child(2) .key { color: var(--orange); }
+  .row:nth-child(3) .key { color: var(--peach); }
+  .ask { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-muted); text-transform: uppercase; }
+  .ask strong { font-family: var(--font-sans); font-size: 18px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 800; }
+  .cone { display: flex; flex-direction: column; gap: 6px; }
+  .slice { display: grid; place-items: center; height: 64px; color: #111; font-family: var(--font-mono); font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+  .name { font-weight: 800; font-size: 20px; line-height: 1.1; }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  ul li { padding: 5px 12px; border-radius: 999px; background: var(--cream); color: #111; font-size: 13px; font-weight: 600; }
+  @media (max-width: 767px) {
+    .row { grid-template-columns: 1fr; gap: 10px; padding: 12px; border-radius: 32px; background: var(--surface); }
+    .cone { order: -1; }
+    .slice { height: 52px; font-size: 12px; }
+    .side { padding: 4px 6px; background: none; }
+    .q { text-align: left; align-items: flex-start; flex-direction: row; align-items: center; gap: 14px; }
+    .key { font-size: 40px; }
+  }
+</style>
