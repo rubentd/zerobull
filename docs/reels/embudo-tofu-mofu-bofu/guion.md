@@ -1,6 +1,6 @@
 # Reel animado: «El embudo que vende» (TOFU · MOFU · BOFU)
 
-**Estado:** borrador v1 para discutir · **Formato:** 1080×1920 (9:16), 30 fps · **Duración:** 60 s
+**Estado:** borrador v2 para discutir · **Formato:** 1080×1920 (9:16), 30 fps · **Duración:** 60 s
 **Objetivo del reel:** explicar en un minuto las etapas del recorrido del cliente y qué contenido va en cada una, y cerrar con zerøbull como la agencia que lo arma.
 **Público:** dueños de pymes que publican contenido pero no ven ventas.
 
@@ -56,43 +56,67 @@ Regla de contraste: sobre negro, todo es crema, naranja o lima. Sobre naranja, c
 
 ## 2. Guion escena por escena
 
-### Escena 0 · Hook (0:00 – 0:04)
+### Escena 0A · Hook, parte 1: contenido útil, pocas vistas (0:00 – 0:04,5)
 **Fondo:** negro `#0b0b0b`.
 
-**Ilustración:** un teléfono plano centrado (rectángulo `#1c1b1a`, radio 48 px, 520×1000 px) con un feed de tarjetas de reel (crema, durazno, arena) que sube en loop. Sobre cada tarjeta, un ícono de corazón con un contador en «0».
+**Ilustración: «el científico y la pizarra»**
+- **El científico** (personaje protagonista de todo el reel): cabeza redonda durazno, pelo crema alborotado en tres picos hacia arriba, lentes redondos negros de marco grueso, bata crema en forma de trapecio con un bolsillo y un lápiz naranja, pantalón `#1c1b1a`. Sin boca dibujada salvo una línea corta; dos puntos de ojos detrás de los lentes.
+- **La pizarra:** rectángulo `#1c1b1a` con marco arena, radio 22 px, ocupa los dos tercios superiores. Dentro, en trazo crema: una fórmula larga con fracciones y una integral, un diagrama de átomo (tres elipses cruzadas), un gráfico de ejes con una curva y flechas que conectan todo.
+- En la esquina inferior derecha, un **contador de vistas** estilo interfaz de reel: ícono de ojo plano + número en JetBrains Mono.
 
 **Animación:**
-1. 0:00 — El feed ya está subiendo (scroll constante, lineal).
-2. 0:00,3 — Entra el texto desde abajo, línea por línea (stagger 120 ms): **«Publicas todos los días…»**
-3. 0:01,6 — Segunda línea en naranja: **«…y nadie compra.»** Un contador de ventas en JetBrains Mono muestra «ventas: 0» y tiembla dos veces (±6 px, 80 ms).
-4. 0:02,8 — El teléfono se encoge hacia el centro (escala 1 → 0) y en su lugar aparece el texto **«Te falta un embudo.»** con «embudo» resaltado en un rectángulo lima detrás (el rectángulo crece de izquierda a derecha en 300 ms, como el `.hl` del sitio).
+1. 0:00 — El científico ya está frente a la pizarra con un puntero (línea naranja). La fórmula se va escribiendo sola de izquierda a derecha (trazo que se dibuja, 1,2 s) mientras el puntero la sigue.
+2. 0:00,4 — Entra el texto arriba, línea por línea: **«Publicas contenido muy útil y completo…»**
+3. 0:02 — El diagrama de átomo gira lento; aparecen dos flechas más y un «∴». La pizarra queda saturada de información.
+4. 0:02,8 — El contador sube con esfuerzo: 0 → 1 → 2 → **3**, se detiene y tiembla (±6 px, 80 ms). Entra la segunda línea en naranja: **«…pero tienes pocas vistas.»**
+5. 0:03,8 — El científico se gira hacia la cámara y deja caer los hombros (la bata baja 12 px, easeInOutCubic). Una bola de pasto seco plana (círculo arena con rayas) cruza por delante.
 
-**Texto en pantalla:** «Publicas todos los días… / …y nadie compra. / Te falta un embudo.»
+**Texto en pantalla:** «Publicas contenido muy útil y completo… / …pero tienes pocas vistas.»
+**Contador:** `3 vistas`
 
 ---
 
-### Escena 1 · El embudo completo (0:04 – 0:10)
-**Fondo:** negro.
+### Escena 0B · Hook, parte 2: contenido divertido, cero compras (0:04,5 – 0:09)
+**Transición:** la pizarra gira sobre su eje vertical como una tarjeta (flip, 500 ms) y el fondo cambia a naranja `#ec6342`. Tinta `#111111`.
 
-**Ilustración:** embudo formado por **3 bandas trapezoidales apiladas** con 24 px de aire entre ellas y radio de 32 px en las esquinas:
-- Banda superior, la más ancha (920 px): naranja, texto **TOFU**.
-- Banda media (700 px): crema, texto **MOFU**.
-- Banda inferior (480 px): lima, texto **BOFU**.
+**Ilustración: «el científico y los gatitos»**
+- El mismo científico, ahora al centro, bailando: brazos en diagonal que alternan arriba y abajo, caderas que se desplazan de lado a lado, la bata se balancea con retraso (follow-through de 80 ms).
+- **Dos gatitos**, uno a cada lado, de pie en dos patas y bailando en espejo: cuerpo en forma de píldora, orejas triangulares, cola curva que se mueve a contratiempo. El izquierdo es negro con ojos lima; el derecho es crema con ojos negros.
+- Detrás, tres notas musicales planas (lima y crema) que flotan hacia arriba y un disco crema grande como foco de escenario.
+- Abajo a la derecha, el mismo contador de vistas; a su lado, un segundo contador con ícono de **carrito**.
+
+**Animación:**
+1. 0:04,5 — Baile en loop de 8 cuadros clave sincronizado al compás (110 BPM): científico y gatitos cambian de pose en cada tiempo, con interpolación easeInOut entre poses.
+2. 0:05 — Texto: **«O publicas solo contenido divertido…»**
+3. 0:06 — El contador de vistas se dispara: 3 → **5.000** en 800 ms, con un pequeño salto de escala al llegar. Salen corazones planos desde el contador.
+4. 0:07,3 — El contador del carrito aparece, intenta subir, y se queda en **0**. Tiembla. El baile se congela medio segundo: el científico y los dos gatitos miran el carrito al mismo tiempo (giro de cabeza, 200 ms).
+5. 0:08 — Texto en negro sobre píldora crema: **«…y sigues con 0 compras.»**
+
+**Texto en pantalla:** «O publicas solo contenido divertido… / …y sigues con 0 compras.»
+**Contadores:** `5.000 vistas` · `0 compras`
+
+---
+
+### Escena 1 · El diagnóstico y las etapas del journey (0:09 – 0:17)
+**Transición:** el fondo naranja se contrae hasta convertirse en la banda superior del embudo. El fondo vuelve a negro. El científico y los gatitos quedan pequeños abajo a la izquierda, mirando hacia arriba.
+
+**Texto de entrada (0:09 – 0:11,5):** **«Te falta conocer las etapas del customer journey…»** y, debajo, en crema apagado: «…y el contenido para cada una.» «customer journey» va resaltado con un rectángulo lima detrás que crece de izquierda a derecha en 300 ms (como el `.hl` del sitio).
+
+**Ilustración (0:11,5 – 0:17):** embudo formado por **3 bandas trapezoidales apiladas** con 24 px de aire entre ellas y radio de 32 px:
+- Banda superior, la más ancha (920 px): naranja, texto **TOFU**, etiqueta lateral «descubrimiento».
+- Banda media (700 px): crema, texto **MOFU**, etiqueta lateral «consideración».
+- Banda inferior (480 px): lima, texto **BOFU**, etiqueta lateral «decisión».
 - Debajo, un pico corto en forma de tubo (`#1c1b1a`).
-Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la etapa: «descubrimiento», «consideración», «decisión».
 
 **Animación:**
-1. 0:04,0 — Las bandas caen desde arriba una tras otra (stagger 150 ms), aterrizan con un pequeño aplastamiento (escala Y 0.94 → 1, 200 ms).
-2. 0:05,2 — Las etiquetas laterales aparecen escribiéndose letra por letra.
-3. 0:06,5 — **Lluvia de clientes:** caen 24 personitas planas en la boca del embudo. Al pasar cada banda, una parte sale despedida hacia los lados y se desvanece: entran 24, pasan 10 por MOFU, pasan 3 por BOFU.
-4. 0:08,5 — Por el pico sale **una** personita que se convierte (morph) en una moneda lima con el signo «$». La moneda gira una vez sobre su eje Y.
-
-**Texto en pantalla (arriba):** «Muchos te ven. Pocos te compran.»
-**Texto pequeño (abajo):** «Cada etapa necesita contenido distinto.»
+1. 0:11,5 — Las bandas media e inferior caen bajo la naranja (stagger 150 ms) y aterrizan con un pequeño aplastamiento (escala Y 0.94 → 1, 200 ms).
+2. 0:12,5 — Las etiquetas laterales se escriben letra por letra.
+3. 0:13,2 — **Lluvia de clientes:** caen 24 personitas planas en la boca del embudo. En cada banda, una parte sale despedida hacia los lados: entran 24, pasan 10 por MOFU, pasan 3 por BOFU. Por el pico sale **una**, que se convierte (morph) en una moneda lima con «$».
+4. 0:15 — Texto puente, arriba: **«Cada tipo de contenido acompaña a tus clientes en una etapa distinta.»** Tres personitas quedan detenidas, una dentro de cada banda, y cada una pulsa una vez en orden (TOFU, MOFU, BOFU).
 
 ---
 
-### Escena 2 · TOFU: descubrimiento (0:10 – 0:23)
+### Escena 2 · TOFU: descubrimiento (0:17 – 0:28)
 **Transición de entrada:** zoom hacia la banda naranja hasta llenar la pantalla. El fondo pasa a ser naranja `#ec6342` y la tinta, `#111111`.
 
 **Encabezado (arriba, fijo toda la escena):**
@@ -100,25 +124,25 @@ Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la e
 - Título: **«No te conocen.»**
 - Bajada: «Tu objetivo: que te vean.»
 
-**Ilustración central (0:11 – 0:17): «el pulgar que deja de scrollear»**
+**Ilustración central (0:18 – 0:23): «el pulgar que deja de scrollear»**
 - Teléfono plano negro (420×820 px) con el feed subiendo rápido (tarjetas grises borrosas en tono `#1c1b1a` sobre `#2a2826`).
 - Una mano plana (silueta crema, solo pulgar e índice, estilo recortado) desliza hacia arriba en loop.
-- 0:13,5 — El feed frena en seco (easeInOutCubic, 400 ms) en una tarjeta **lima** con texto «3 errores al cuidar tu piel en verano» y un ícono de play. La mano se detiene.
-- Sobre la tarjeta aparece un ojo plano (almendra crema con pupila negra) que parpadea, y un contador mono: «vistas 0 → 12.480» que sube en 900 ms.
+- 0:20 — El feed frena en seco (easeInOutCubic, 400 ms) en una tarjeta **lima**: es el reel del **científico bailando con los gatitos** (versión miniatura del loop de la escena 0B) con un ícono de play. La mano se detiene.
+- Sobre la tarjeta aparece un ojo plano (almendra crema con pupila negra) que parpadea, y un contador mono: «vistas 0 → 5.000» que sube en 900 ms. Sello lima girado: «aquí sí va lo divertido».
 
-**Stickers de contenido (0:17 – 0:21), entran alrededor del teléfono, escalonados:**
+**Stickers de contenido (0:23 – 0:26,5), entran alrededor del teléfono, escalonados:**
 1. Lima: «Reels y TikToks» (con un ícono de play)
 2. Crema: «Tips y educación»
 3. Negro con texto crema: «Tendencias y humor»
 4. Durazno: «Ads de alcance»
 
-**Pie de escena (0:21):** fila mono en negro: `mide: alcance · vistas · seguidores nuevos`
+**Pie de escena (0:26,5):** fila mono en negro: `mide: alcance · vistas · seguidores nuevos`
 
-**Nota de guion:** el ejemplo de la tarjeta («errores al cuidar tu piel») muestra el principio de la imagen 1: educar sobre el problema antes de hablar del producto.
+**Nota de guion:** aquí se resuelve la mitad del hook. El contenido divertido no estaba mal: es contenido de descubrimiento. El problema era que no había nada después.
 
 ---
 
-### Escena 3 · MOFU: consideración (0:23 – 0:37)
+### Escena 3 · MOFU: consideración (0:28 – 0:39)
 **Transición:** la personita que miraba el reel «cae» hacia abajo atravesando el piso. La cámara la sigue con un paneo vertical (600 ms) y el fondo pasa a crema `#fcf1de`. Tinta `#111111`; acentos en naranja.
 
 **Encabezado:**
@@ -126,16 +150,17 @@ Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la e
 - Título: **«Te conocen.»**
 - Bajada: «Ahora tienen que confiar en ti.»
 
-**Ilustración central (0:24 – 0:31): «la lupa y el carrusel»**
+**Ilustración central (0:29 – 0:35): «la lupa y la pizarra»**
 - Una personita plana (cabeza durazno, torso arena) sostiene una lupa grande (aro negro grueso, vidrio lima al 100 %, sin transparencias).
 - Frente a ella, un **carrusel** de 3 tarjetas cuadradas (crema más oscura `#f3dfc0`, radio 22 px) que se deslizan de derecha a izquierda una por una (500 ms cada una). Cada tarjeta tiene un dibujo simple:
-  1. Una lista con 3 checks: «Cómo elegir…»
+  1. **La pizarra del científico** en miniatura (la de la escena 0A), ahora ordenada en 3 pasos numerados: «Te lo explico paso a paso»
   2. Una balanza con dos platos, uno más bajo: «Esto vs. aquello»
   3. Una cámara de cine plana: «Detrás de cámaras»
 - La lupa sigue a cada tarjeta y al pasar sobre ella el contenido se agranda dentro del vidrio.
-- 0:29,5 — Aparece una burbuja de chat plana (rectángulo negro, radio 22 px, cola abajo a la izquierda) con texto crema: «¿Cómo agendo?». Responde una burbuja naranja: «¡Te explico!». Las burbujas son genéricas, sin logos de ninguna app.
+- Sobre la primera tarjeta, el contador que antes marcaba «3 vistas» ahora muestra un ícono de marcador y «guardado ×240».
+- 0:33,5 — Aparece una burbuja de chat plana (rectángulo negro, radio 22 px, cola abajo a la izquierda) con texto crema: «¿Tienes un curso?». Responde una burbuja naranja: «¡Te explico!». Las burbujas son genéricas, sin logos de ninguna app.
 
-**Stickers de contenido (0:31 – 0:35):**
+**Stickers de contenido (0:35 – 0:38):**
 1. Naranja: «Carruseles educativos»
 2. Negro: «Detrás de cámaras»
 3. Lima: «Comparativas»
@@ -143,9 +168,11 @@ Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la e
 
 **Pie de escena:** `mide: guardados · compartidos · mensajes`
 
+**Nota de guion:** se resuelve la otra mitad del hook. El contenido útil y completo tampoco estaba mal: es contenido de consideración, para quien ya te conoce.
+
 ---
 
-### Escena 4 · BOFU: decisión (0:37 – 0:50)
+### Escena 4 · BOFU: decisión (0:39 – 0:50)
 **Transición:** la burbuja naranja de chat crece hasta llenar la pantalla y cambia de color a lima `#ddfe52` (morph de forma y de color, 700 ms).
 
 **Encabezado:**
@@ -153,13 +180,13 @@ Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la e
 - Título: **«Ya confían.»**
 - Bajada: «Dales el último empujón.»
 
-**Ilustración central (0:38 – 0:45): «la prueba y el botón»**
-- **Tarjeta de testimonio** (negra, radio 32 px): círculo-avatar durazno, 5 estrellas planas que se pintan de naranja una por una (stagger 100 ms), y una línea de texto crema: «Lo mejor que hice este año.»
-- 0:40,5 — A la derecha, un **antes/después**: rectángulo dividido en dos por una línea crema vertical que barre de izquierda a derecha (900 ms). Lado «antes»: forma gris apagada. Lado «después»: la misma forma en naranja brillante.
-- 0:42,5 — Debajo, una **etiqueta de precio** plana (forma de etiqueta colgante, color crema) a la que le cae un sello circular naranja girado −12°: «−15 % solo hoy». El sello entra con escala 1.4 → 1 y un pequeño temblor.
-- 0:43,5 — Un botón negro en forma de píldora: **«Agenda tu hora»**. Un cursor-mano plano lo presiona (el botón baja 6 px y pasa a `#d9502f`). Suena la campanita y la moneda «$» de la escena 1 salta desde el botón.
+**Ilustración central (0:40 – 0:46): «la prueba y el botón»**
+- **Tarjeta de testimonio** (negra, radio 32 px): círculo-avatar durazno, 5 estrellas planas que se pintan de naranja una por una (stagger 100 ms), y una línea de texto crema: «Por fin entendí física.»
+- 0:42 — A la derecha, un **antes/después**: rectángulo dividido en dos por una línea crema vertical que barre de izquierda a derecha (900 ms). Lado «antes»: forma gris apagada. Lado «después»: la misma forma en naranja brillante.
+- 0:43,5 — Debajo, una **etiqueta de precio** plana (forma de etiqueta colgante, color crema) a la que le cae un sello circular naranja girado −12°: «−15 % solo hoy». El sello entra con escala 1.4 → 1 y un pequeño temblor.
+- 0:44,5 — Un botón negro en forma de píldora: **«Inscríbete hoy»**. Un cursor-mano plano lo presiona (el botón baja 6 px y pasa a `#d9502f`). Suena la campanita y la moneda «$» de la escena 1 salta desde el botón. El contador del carrito de la escena 0B reaparece y pasa de **0 → 1 → 12**. El científico y los gatitos celebran con los brazos arriba en una esquina.
 
-**Stickers de contenido (0:45 – 0:48):**
+**Stickers de contenido (0:46 – 0:49):**
 1. Negro: «Testimonios y casos»
 2. Naranja: «Antes y después»
 3. Crema: «Demo o prueba»
@@ -203,7 +230,11 @@ Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la e
 
 | # | Ilustración | Escenas |
 |---|---|---|
-| 1 | Teléfono plano con feed en loop | 0, 2 |
+| 1 | Teléfono plano con feed en loop | 2 |
+| 1b | Científico (poses: explica, hombros caídos, baila, celebra) | 0A, 0B, 1, 2, 4 |
+| 1c | Pizarra con fórmula, átomo y gráfico (versión saturada y versión en 3 pasos) | 0A, 3 |
+| 1d | Dos gatitos bailarines (negro y crema) + notas musicales | 0B, 1, 2, 4 |
+| 1e | Contadores de vistas y de carrito | 0A, 0B, 2, 3, 4 |
 | 2 | Embudo de 3 bandas + pico | 1, 5, 6 |
 | 3 | Personita-cliente (3 variantes de color) | 1, 3, 5 |
 | 4 | Moneda «$» con giro | 1, 4 |
@@ -215,7 +246,7 @@ Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la e
 | 10 | Antes/después con barrido | 4 |
 | 11 | Etiqueta de precio + sello «−15 %» | 4 |
 | 12 | Corazón, megáfono y flecha de ciclo | 5 |
-| 13 | Cabeza plana de Zero | 0 o 6 |
+| 13 | Cabeza plana de Zero | 6 |
 | 14 | Stickers en píldora (componente reutilizable) | 2, 3, 4 |
 
 ## 4. Producción (una vez aprobado el guion)
@@ -227,5 +258,5 @@ Al costado derecho de cada banda, en mono 32 px y color crema, el nombre de la e
 1. **Duración:** ¿60 s (este guion) o una versión de 30 s que fusione MOFU y BOFU y elimine el bonus?
 2. **Voz en off:** ¿solo texto y música, o le escribimos un texto de locución?
 3. **Zero en 2D:** la mascota actual es 3D. ¿Hacemos una versión plana solo de la cabeza, o dejamos el reel sin mascota y cerramos solo con el wordmark?
-4. **Ejemplo transversal:** usé una clínica estética («errores al cuidar tu piel», «Agenda tu hora»). ¿Preferimos otro rubro de la lista (ferretería, restaurante, inmobiliaria) o mantenerlo genérico?
+4. **Ejemplo transversal:** con el nuevo hook, el científico pasa a ser el protagonista de todo el reel y vende un curso («¿Tienes un curso?», «Inscríbete hoy»). Sus dos contenidos del hook reaparecen donde sí funcionan: el baile en TOFU y la pizarra en MOFU. ¿Te parece ese remate o prefieres que el científico quede solo en el hook?
 5. **Uso:** ¿es pieza del portafolio, contenido para las redes de zerøbull, o ambos? Si va a redes, conviene dejar 250 px libres arriba y abajo para la interfaz de Instagram/TikTok (el guion ya mantiene el texto dentro de esa zona segura).
