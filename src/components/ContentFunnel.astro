@@ -31,8 +31,8 @@ const STEP = 4;
       {groups.map((g, gi) => (
         <li class="row">
           <div class="side q">
-            <span class="key">{g.key}<small>{g.full}</small></span>
-            <span class="ask">Responde<br /><strong>“{g.q}”</strong></span>
+            <span class="key">{g.key}</span>
+            <span class="ask">{g.full}<br /><strong>“{g.q}”</strong></span>
           </div>
           <div class="cone">
             {g.stages.map((s, si) => {
@@ -60,7 +60,6 @@ const STEP = 4;
   .side { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: var(--radius-md); background: var(--surface); height: 100%; justify-content: center; }
   .q { text-align: right; align-items: flex-end; }
   .key { font-weight: 900; font-stretch: 112%; font-size: clamp(36px, 4vw, 56px); line-height: .9; letter-spacing: -.04em; color: var(--lime); }
-  .key small { display: block; white-space: nowrap; margin-top: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; font-stretch: 100%; letter-spacing: .1em; line-height: 1.2; text-transform: uppercase; color: var(--ink-muted); }
   .row:nth-child(2) .key { color: var(--orange); }
   .row:nth-child(3) .key { color: var(--peach); }
   .ask { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-muted); text-transform: uppercase; }
