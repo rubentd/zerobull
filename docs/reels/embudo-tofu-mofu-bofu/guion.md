@@ -1,6 +1,6 @@
 # Reel animado: «El embudo que vende» (TOFU · MOFU · BOFU)
 
-**Estado:** borrador v2 para discutir · **Formato:** 1080×1920 (9:16), 30 fps · **Duración:** 60 s
+**Estado:** borrador v3 para discutir · **Formato:** 1080×1920 (9:16), 30 fps · **Duración:** 60 s
 **Objetivo del reel:** explicar en un minuto las etapas del recorrido del cliente y qué contenido va en cada una, y cerrar con zerøbull como la agencia que lo arma.
 **Público:** dueños de pymes que publican contenido pero no ven ventas.
 
@@ -28,14 +28,17 @@ Regla de contraste: sobre negro, todo es crema, naranja o lima. Sobre naranja, c
 - Métricas y etiquetas pequeñas: JetBrains Mono 36 px.
 - Stickers: píldora (`border-radius: 999px`), Archivo Black 44 px, rotación de −6° a 6°, como en el hero del sitio.
 
-### Ilustración: 2D plano
-- Solo formas sólidas sin degradados, sin sombras proyectadas y sin brillos. La profundidad se logra superponiendo planos de color.
-- Contorno: ninguno. Las formas se separan por color, no por línea.
+### Ilustración: entre cel shading y recortes de papel
+- **Sin líneas.** Ningún contorno ni trazo: todo es una forma rellena. Lo que normalmente sería una línea (una fórmula, una flecha, un marco de lentes, una boca) se construye como una **pieza recortada** con grosor propio.
+- **Cel shading de dos tonos:** cada pieza tiene su color base y **una sola** forma de sombra de borde duro, del mismo matiz y más oscura (por ejemplo, naranja `#ec6342` con sombra `#d9502f`; crema `#fcf1de` con sombra `#f3dfc0`; negro `#1c1b1a` con sombra `#0b0b0b`). Sin degradados ni difuminados. La luz viene siempre de arriba a la izquierda. En piezas clave (cabeza, moneda, lentes) se suma un brillo plano: una forma pequeña del tono más claro.
+- **Capas de papel:** las piezas se apilan como cartulinas recortadas. Cada capa proyecta sobre la de abajo una **sombra dura y desplazada** (6–10 px abajo a la derecha, sin desenfoque, negro al 25 %), que da el grosor del papel. Al moverse una pieza, su sombra se separa un poco más (hasta 16 px) y vuelve al aterrizar.
+- **Bordes de tijera:** contornos de las piezas levemente irregulares y esquinas no perfectamente simétricas, como cortadas a mano.
 - Esquinas redondeadas con los radios del sistema (22, 32, 48 px).
 - Personas: «clientes» representados como **círculos-cabeza con torso en forma de píldora**, sin rasgos faciales salvo dos puntos de ojos. Colores alternados crema, arena y durazno.
 - Zero (la mascota): versión plana, solo la cabeza en silueta negra con cuernos color arena (`#f3dfc0`), lentes naranjas rectangulares y aro dorado plano (`#e0b24a`, único color fuera del sistema). Sin cuerpo. Aparece solo al inicio y en el cierre. *(Ver pregunta abierta 3.)*
 
 ### Textura de papel
+- Cada pieza lleva su propio grano, así el fondo y las figuras se leen como papeles distintos.
 - Capa superior multiplicada al 6–8 %: grano de papel generado con `feTurbulence` (baseFrequency 0.9, 2 octavas), estática para que no «hierva».
 - Una segunda capa de fibra (turbulencia baja, 0.02) al 3 % para dar irregularidad de cartulina.
 - Bordes de las formas grandes (bandas del embudo, tarjetas) con un `feDisplacementMap` sutil (escala 2–3 px) para un aspecto de papel recortado. El texto queda nítido, sin desplazamiento.
@@ -60,16 +63,16 @@ Regla de contraste: sobre negro, todo es crema, naranja o lima. Sobre naranja, c
 **Fondo:** negro `#0b0b0b`.
 
 **Ilustración: «el científico y la pizarra»**
-- **El científico** (personaje protagonista de todo el reel): cabeza redonda durazno, pelo crema alborotado en tres picos hacia arriba, lentes redondos negros de marco grueso, bata crema en forma de trapecio con un bolsillo y un lápiz naranja, pantalón `#1c1b1a`. Sin boca dibujada salvo una línea corta; dos puntos de ojos detrás de los lentes.
-- **La pizarra:** rectángulo `#1c1b1a` con marco arena, radio 22 px, ocupa los dos tercios superiores. Dentro, en trazo crema: una fórmula larga con fracciones y una integral, un diagrama de átomo (tres elipses cruzadas), un gráfico de ejes con una curva y flechas que conectan todo.
+- **El científico** (personaje protagonista de todo el reel): cabeza redonda durazno, pelo crema alborotado en tres picos hacia arriba, lentes redondos (dos aros negros recortados como piezas de papel, con un brillo plano crema), bata crema en forma de trapecio con un bolsillo y un lápiz naranja, pantalón `#1c1b1a`. Boca: una pieza pequeña en forma de medialuna, tono durazno oscuro. Dos puntos de ojos detrás de los lentes. Sombra cel bajo el pelo y a la derecha de la cabeza y de la bata.
+- **La pizarra:** cartulina `#1c1b1a` montada sobre otra cartulina arena más grande que hace de marco, radio 22 px, ocupa los dos tercios superiores. Dentro, todo son **piezas de papel crema pegadas**, sin trazos: símbolos de una fórmula larga recortados uno a uno (fracciones, una integral, letras griegas), un átomo hecho con tres aros recortados cruzados y un núcleo naranja, un gráfico con dos tiras como ejes y una cinta curva lima, y flechas recortadas que conectan todo.
 - En la esquina inferior derecha, un **contador de vistas** estilo interfaz de reel: ícono de ojo plano + número en JetBrains Mono.
 
 **Animación:**
-1. 0:00 — El científico ya está frente a la pizarra con un puntero (línea naranja). La fórmula se va escribiendo sola de izquierda a derecha (trazo que se dibuja, 1,2 s) mientras el puntero la sigue.
+1. 0:00 — El científico ya está frente a la pizarra con un puntero (tira de papel naranja). Los símbolos de la fórmula se van **pegando** en la pizarra de izquierda a derecha: cada pieza cae desde 20 px con su sombra separada y se asienta (stagger 60 ms, 1,2 s en total) mientras el puntero la sigue.
 2. 0:00,4 — Entra el texto arriba, línea por línea: **«Publicas contenido muy útil y completo…»**
 3. 0:02 — El diagrama de átomo gira lento; aparecen dos flechas más y un «∴». La pizarra queda saturada de información.
 4. 0:02,8 — El contador sube con esfuerzo: 0 → 1 → 2 → **3**, se detiene y tiembla (±6 px, 80 ms). Entra la segunda línea en naranja: **«…pero tienes pocas vistas.»**
-5. 0:03,8 — El científico se gira hacia la cámara y deja caer los hombros (la bata baja 12 px, easeInOutCubic). Una bola de pasto seco plana (círculo arena con rayas) cruza por delante.
+5. 0:03,8 — El científico se gira hacia la cámara y deja caer los hombros (la bata baja 12 px, easeInOutCubic). Una bola de pasto seco plana (círculo arena con recortes curvos en arena oscura) cruza por delante.
 
 **Texto en pantalla:** «Publicas contenido muy útil y completo… / …pero tienes pocas vistas.»
 **Contador:** `3 vistas`
@@ -181,8 +184,8 @@ Regla de contraste: sobre negro, todo es crema, naranja o lima. Sobre naranja, c
 - Bajada: «Dales el último empujón.»
 
 **Ilustración central (0:40 – 0:46): «la prueba y el botón»**
-- **Tarjeta de testimonio** (negra, radio 32 px): círculo-avatar durazno, 5 estrellas planas que se pintan de naranja una por una (stagger 100 ms), y una línea de texto crema: «Por fin entendí física.»
-- 0:42 — A la derecha, un **antes/después**: rectángulo dividido en dos por una línea crema vertical que barre de izquierda a derecha (900 ms). Lado «antes»: forma gris apagada. Lado «después»: la misma forma en naranja brillante.
+- **Tarjeta de testimonio** (negra, radio 32 px): círculo-avatar durazno, 5 estrellas recortadas que se pegan en naranja una por una (stagger 100 ms), y una línea de texto crema: «Por fin entendí física.»
+- 0:42 — A la derecha, un **antes/después**: rectángulo dividido en dos por una tira de papel crema vertical que barre de izquierda a derecha (900 ms). Lado «antes»: forma gris apagada. Lado «después»: la misma forma en naranja brillante.
 - 0:43,5 — Debajo, una **etiqueta de precio** plana (forma de etiqueta colgante, color crema) a la que le cae un sello circular naranja girado −12°: «−15 % solo hoy». El sello entra con escala 1.4 → 1 y un pequeño temblor.
 - 0:44,5 — Un botón negro en forma de píldora: **«Inscríbete hoy»**. Un cursor-mano plano lo presiona (el botón baja 6 px y pasa a `#d9502f`). Suena la campanita y la moneda «$» de la escena 1 salta desde el botón. El contador del carrito de la escena 0B reaparece y pasa de **0 → 1 → 12**. El científico y los gatitos celebran con los brazos arriba en una esquina.
 
@@ -203,7 +206,7 @@ Regla de contraste: sobre negro, todo es crema, naranja o lima. Sobre naranja, c
 **Ilustración:**
 - Debajo del pico del embudo aparecen dos íconos planos sobre círculos durazno: un **corazón** («fideliza») y un **megáfono** («recomiendan»).
 - La personita-cliente pasa por el corazón (el corazón late una vez, escala 1 → 1.15 → 1) y luego toma el megáfono.
-- Del megáfono sale una flecha curva gruesa (trazo naranja de 18 px y punta redondeada) que se dibuja (stroke-dashoffset, 900 ms) rodeando el embudo por la derecha hasta volver a la boca de arriba, y de la punta caen 5 personitas nuevas al TOFU.
+- Del megáfono sale una flecha curva gruesa recortada en papel naranja (cinta de 28 px con punta triangular y sombra cel en el borde interior) que se despliega con una máscara de barrido (900 ms) rodeando el embudo por la derecha hasta volver a la boca de arriba, y de la punta caen 5 personitas nuevas al TOFU.
 
 **Texto en pantalla:** «Y después de la venta: **cuídalos.** Un cliente feliz trae a los que siguen.»
 
