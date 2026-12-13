@@ -1,0 +1,36 @@
+{
+  "lang": "es",
+  "output": "ORSAN-Propuesta-Rediseno.pdf",
+  "client": { "name": "ORSAN", "url": "orsan.cl", "logo": "logo_white.png" },
+  "theme": { "bg": "#0A1F3D", "accent": "#1C56A4", "accent_soft": "#9DBBE6" },
+  "slides": [
+    {
+      "eyebrow": "Portada",
+      "title": "Primera impresión: una institución, no una plantilla",
+      "bullets": [
+        "Santiago y la cordillera: chilena, sólida y con trayectoria",
+        "“Desde 1982” reemplaza las cifras contradictorias de +40 y +43 años",
+        "Teléfono, correo y dirección reales en la barra superior",
+        "Una sola acción clara: <b>Hable con un asesor</b>"
+      ],
+      "image": "shots/hero.png"
+    },
+    {
+      "eyebrow": "Servicios",
+      "title": "Cuatro especialistas, una oferta clara",
+      "bullets": ["…"],
+      "image": "shots/services.png"
+    },
+    {
+      "eyebrow": "Nosotros",
+      "title": "Más de cuatro décadas de historia, contadas con confianza",
+      "bullets": ["…"],
+      "image": "shots/about.png"
+    }
+  ],
+  "cta": {
+    "title": "Hablemos",
+    "text": "Si deseas escuchar más de nuestras ideas y trabajar con nosotros, escríbenos.",
+    "button": "Escríbenos"
+  }
+}
