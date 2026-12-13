@@ -25,7 +25,11 @@ Idioma por defecto: **español neutro** (sin voseo ni modismos). En el sitio del
 
 - Logo: si la persona lo entregó, `python3 scripts/logo_variants.py <logo> out/<cliente>/` (crea versión blanca y base64, e imprime el color dominante → color de marca).
 - Fotos: si la persona entregó fotos, úsalas (comprímelas a JPEG ~1600–1920 px de ancho, calidad 80, e incrústalas en base64 para que el HTML funcione sin conexión).
-- Si faltan fotos, busca en Envato (`mcp__Envato__search_photos`, orientación horizontal), una por sección. Incluye **al menos una foto de la ciudad del cliente** (por ejemplo, Santiago) cuando el negocio es local. Las vistas previas de Envato llevan marca de agua: sirven para la maqueta, pero hay que licenciarlas antes de publicar. El sandbox no puede descargarlas (proxy), así que quedan como enlaces externos; avisa a la persona que puede enviarlas en alta resolución para incrustarlas.
+- Revisa también las fotos del sitio actual: las propias del cliente (por ejemplo, el cuadro de su video de portada) suelen estar en alta resolución y no requieren licencia.
+- Si faltan fotos, busca en Envato (`mcp__Envato__search_photos`, orientación horizontal), una por sección. Incluye **al menos una foto de la ciudad del cliente** (por ejemplo, Santiago) cuando el negocio es local.
+- **Descarga la vista previa de Envato** a `out/<cliente>/img/` e incrústala en base64, igual que las demás fotos. Usa la URL `src` que devuelve la búsqueda tal como viene: si cambias `w=` se rompe la firma y responde 403. Si el proxy bloquea `elements-resized.envatousercontent.com`, pide agregar ese host a la red del entorno.
+- **Antes de usar una vista previa, mírala con `Read`.** Si tiene marca de agua visible, no la incrustes: busca otra foto sin marca de agua o pídele a la persona la versión licenciada en alta resolución. Mientras tanto, deja en su lugar un panel con el color de marca y anota la foto como pendiente en el .md.
+- Las vistas previas miden 600 px de ancho: sirven para tarjetas, no para la portada. Para la portada, usa una foto del cliente o una que entregue la persona. Toda foto de Envato debe licenciarse antes de publicar.
 
 ## Paso 3 — Diseñar la página
 
@@ -50,7 +54,7 @@ python3 .claude/skills/website-redesign-proposal/scripts/screenshot_sections.py 
 ## Paso 5 — PDF de la propuesta
 
 1. Copia `templates/deck.example.json` a `out/<cliente>/deck.json` y complétalo: colores de marca (`theme.bg` oscuro de la marca, `accent` = color del logo), logo blanco, URL y, por slide, eyebrow + título + 3 o 4 viñetas que digan **qué problema del sitio actual resuelve cada sección**.
-2. `python3 .claude/skills/website-redesign-proposal/scripts/build_deck.py out/<cliente>/deck.json`
+2. `python3 .claude/skills/website-redesign-proposal/scripts/build_deck.py out/<cliente>/deck.json` (reduce cada captura a 1800 px y la incrusta como JPEG, así el PDF queda en ~1 MB y no en ~11 MB; si no encuentra el Chromium de Playwright, usa el de `/opt/pw-browsers/chromium`)
 3. El script agrega solo, en cada slide, "Propuesta de diseño por" + logo de zerøbull + contacto@zerobull.agency + botón "Hablemos", y el **slide final**: logo de zerøbull, "Hablemos." "Si deseas escuchar más de nuestras ideas y trabajar con nosotros, escríbenos.", correo contacto@zerobull.agency, WhatsApp +56 9 8263 6846 y zerobull.agency. El logo sale de `public/assets/logos/` de este repo.
 4. Revisa las páginas: `pdftoppm -r 40 -png <pdf> /tmp/p` y `Read` de cada una.
 
@@ -65,6 +69,6 @@ Parte de `templates/rationale.md`. Debe cubrir:
 
 ## Paso 7 — Entregar
 
-Envía con `SendUserFile` el PDF, el HTML y el .md. En la respuesta: 2 o 3 líneas con lo más fuerte del pitch (los problemas más graves del sitio actual), qué fotos faltan o están con marca de agua, y qué datos debe confirmar el cliente.
+Envía con `SendUserFile` el PDF, el HTML y el .md. En la respuesta: 2 o 3 líneas con lo más fuerte del pitch (los problemas más graves del sitio actual), qué fotos faltan o quedaron pendientes por marca de agua, y qué datos debe confirmar el cliente.
 
 **Importante:** el diseño usa la marca de un tercero. Entrégalo como archivos para que la persona decida cuándo mostrarlo; no lo publiques como página con URL pública.

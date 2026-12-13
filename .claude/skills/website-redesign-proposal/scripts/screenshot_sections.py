@@ -25,7 +25,10 @@ url = pathlib.Path(a.html).resolve().as_uri()
 STATIC = "header,header.main,.header,[class*=sticky]{position:relative!important;top:auto!important}"
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    try:
+        b = p.chromium.launch()
+    except Exception:  # sin el Chromium de Playwright: usa el preinstalado
+        b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
     def page(w, h, dpr, extra=""):
         pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=dpr)
         if a.offline:
