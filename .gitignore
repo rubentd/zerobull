@@ -8,3 +8,4 @@ dist/
 
 # Client proposal outputs (third-party brands, unlicensed previews): keep local
 out/
+__pycache__/
