@@ -5,3 +5,6 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Client proposal outputs (third-party brands, unlicensed previews): keep local
+out/

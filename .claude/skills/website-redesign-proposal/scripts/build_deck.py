@@ -22,6 +22,9 @@ El JSON (ver templates/deck.example.json):
 - El logo del cliente debe ser una versión clara (blanca) para fondo oscuro.
 - La firma de zerøbull y el contacto se agregan solos en cada slide.
 - Las rutas relativas se resuelven desde la carpeta del JSON.
+- Las capturas de cada slide se reducen a 1800 px de ancho y se incrustan como
+  JPEG (calidad 82): las capturas retina en PNG dejaban el PDF en ~11 MB; así
+  queda en ~1 MB sin pérdida visible.
 - Cada slide lleva el aviso "Concepto no solicitado… no afiliado ni aprobado por <cliente>".
   Si el cliente pidió la propuesta, se puede cambiar con "disclaimer": "texto" o quitar con "disclaimer": "".
 """
@@ -55,6 +58,36 @@ def data_uri(path):
     p = pathlib.Path(path)
     mime = mimetypes.guess_type(p.name)[0] or "image/png"
     return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+SHOT_MAX_W, SHOT_QUALITY = 1800, 82
+
+
+def shot_uri(path):
+    """Captura del slide: reducida y en JPEG para que el PDF no pese de más."""
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(path)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, "white")
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    else:
+        im = im.convert("RGB")
+    if im.width > SHOT_MAX_W:
+        im = im.resize((SHOT_MAX_W, round(im.height * SHOT_MAX_W / im.width)), Image.LANCZOS)
+    buf = BytesIO()
+    im.save(buf, "JPEG", quality=SHOT_QUALITY, optimize=True, progressive=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def launch_chromium(p):
+    """Usa el Chromium de Playwright; si falta, el preinstalado en /opt/pw-browsers."""
+    try:
+        return p.chromium.launch()
+    except Exception:
+        return p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
 
 
 def main(cfg_path):
@@ -126,7 +159,7 @@ li b{{color:#fff}}
         out.append(f'''<section class="s"><div class="grid"><div class="l">{logo}
 <div class="num">{n}</div><div class="eye">{H.escape(s.get("eyebrow",""))}</div><h1>{H.escape(s["title"])}</h1><ul>{bul}</ul></div>
 <div class="r"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>{H.escape(client.get("url",""))}</span></div>
-<img src="{data_uri(rel(s["image"]))}"></div></div></div>
+<img src="{shot_uri(rel(s["image"]))}"></div></div></div>
 <div class="foot"><div class="lft"><span>{t["proposal"]} {name} · {n}/{total:02d}</span>{disc_html}</div>
 <div class="zb"><span>{t["by"]}</span><img src="{zb}" alt="zerøbull"><span class="sep"></span><a href="{mail}">{ZB["email"]}</a><a class="pill" href="{mail}">{H.escape(cta["title"])} →</a></div></div></section>''')
     out.append(f'''<section class="s"><div class="cta"><img class="zblogo" src="{zb}" alt="zerøbull">
@@ -143,7 +176,7 @@ li b{{color:#fff}}
     html_path.write_text("".join(out))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = launch_chromium(p)
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
         pg.goto(html_path.as_uri())
         pg.wait_for_timeout(500)
