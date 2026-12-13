@@ -22,6 +22,8 @@ El JSON (ver templates/deck.example.json):
 - El logo del cliente debe ser una versión clara (blanca) para fondo oscuro.
 - La firma de zerøbull y el contacto se agregan solos en cada slide.
 - Las rutas relativas se resuelven desde la carpeta del JSON.
+- Cada slide lleva el aviso "Concepto no solicitado… no afiliado ni aprobado por <cliente>".
+  Si el cliente pidió la propuesta, se puede cambiar con "disclaimer": "texto" o quitar con "disclaimer": "".
 """
 import base64, json, mimetypes, pathlib, sys, html as H
 
@@ -39,11 +41,13 @@ TXT = {
     "es": {"by": "Propuesta de diseño por", "proposal": "Propuesta de rediseño para",
            "cta_title": "Hablemos", "cta_eyebrow": "Siguiente paso",
            "cta_text": "Si deseas escuchar más de nuestras ideas y trabajar con nosotros, escríbenos.",
-           "button": "Escríbenos", "email": "Correo", "wa": "WhatsApp", "web": "Sitio web"},
+           "button": "Escríbenos", "email": "Correo", "wa": "WhatsApp", "web": "Sitio web",
+           "disclaimer": "Concepto no solicitado preparado por zerøbull. No está afiliado ni aprobado por {name}."},
     "en": {"by": "Design proposal by", "proposal": "Redesign proposal for",
            "cta_title": "Let's talk", "cta_eyebrow": "Next step",
            "cta_text": "If you want to hear more of our ideas and work with us, get in touch.",
-           "button": "Get in touch", "email": "Email", "wa": "WhatsApp", "web": "Website"},
+           "button": "Get in touch", "email": "Email", "wa": "WhatsApp", "web": "Website",
+           "disclaimer": "Unsolicited concept prepared by zerøbull. Not affiliated with or endorsed by {name}."},
 }
 
 
@@ -68,6 +72,8 @@ def main(cfg_path):
     zb = data_uri(ZB_LOGO)
     clogo = data_uri(rel(client["logo"])) if client.get("logo") else None
     name = H.escape(client["name"])
+    disc = H.escape(cfg.get("disclaimer", t["disclaimer"]).replace("{name}", client["name"]))
+    disc_html = f'<div class="disc">{disc}</div>' if disc else ""
     mail = f"mailto:{ZB['email']}?subject=" + H.escape(f"{t['proposal']} {client['name']}").replace(" ", "%20")
 
     css = f"""
@@ -95,6 +101,9 @@ li b{{color:#fff}}
 .bar span{{margin-left:16px;flex:1;max-width:420px;height:22px;border-radius:6px;background:#fff;font-size:12px;color:#7A859A;display:flex;align-items:center;padding-left:12px}}
 .frame img{{display:block;max-height:828px;max-width:100%;object-fit:contain}}
 .foot{{position:absolute;left:100px;right:90px;bottom:34px;z-index:2;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.55)}}
+.foot .lft{{display:flex;flex-direction:column;gap:4px}}
+.disc{{font-size:12px;color:rgba(255,255,255,.42)}}
+.cta .disc{{position:absolute;left:160px;bottom:40px;font-size:14px}}
 .zb{{display:flex;align-items:center;gap:14px}}
 .zb img{{height:22px;width:auto}}
 .zb .sep{{width:1px;height:16px;background:rgba(255,255,255,.25)}}
@@ -118,14 +127,14 @@ li b{{color:#fff}}
 <div class="num">{n}</div><div class="eye">{H.escape(s.get("eyebrow",""))}</div><h1>{H.escape(s["title"])}</h1><ul>{bul}</ul></div>
 <div class="r"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>{H.escape(client.get("url",""))}</span></div>
 <img src="{data_uri(rel(s["image"]))}"></div></div></div>
-<div class="foot"><span>{t["proposal"]} {name} · {n}/{total:02d}</span>
+<div class="foot"><div class="lft"><span>{t["proposal"]} {name} · {n}/{total:02d}</span>{disc_html}</div>
 <div class="zb"><span>{t["by"]}</span><img src="{zb}" alt="zerøbull"><span class="sep"></span><a href="{mail}">{ZB["email"]}</a><a class="pill" href="{mail}">{H.escape(cta["title"])} →</a></div></div></section>''')
     out.append(f'''<section class="s"><div class="cta"><img class="zblogo" src="{zb}" alt="zerøbull">
 <div class="eye">{t["cta_eyebrow"]} · {name}</div><h1>{H.escape(cta["title"])}.</h1><p>{H.escape(cta["text"])}</p>
 <a class="btn" href="{mail}">{H.escape(cta["button"])} →</a>
 <div class="contacts"><div><div class="k">{t["email"]}</div><div class="v"><a href="{mail}">{ZB["email"]}</a></div></div>
 <div><div class="k">{t["wa"]}</div><div class="v"><a href="{ZB["whatsapp_link"]}">{ZB["whatsapp"]}</a></div></div>
-<div><div class="k">{t["web"]}</div><div class="v"><a href="https://{ZB["site"]}">{ZB["site"]}</a></div></div></div></div></section>''')
+<div><div class="k">{t["web"]}</div><div class="v"><a href="https://{ZB["site"]}">{ZB["site"]}</a></div></div></div>{disc_html}</div></section>''')
     out.append("</body></html>")
 
     pdf = pathlib.Path(rel(cfg["output"]))
