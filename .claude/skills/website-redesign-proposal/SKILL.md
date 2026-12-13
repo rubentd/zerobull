@@ -71,4 +71,9 @@ Parte de `templates/rationale.md`. Debe cubrir:
 
 Envía con `SendUserFile` el PDF, el HTML y el .md. En la respuesta: 2 o 3 líneas con lo más fuerte del pitch (los problemas más graves del sitio actual), qué fotos faltan o quedaron pendientes por marca de agua, y qué datos debe confirmar el cliente.
 
+Luego **pide permiso** (con `AskUserQuestion`) para guardar el PDF y el .md en `~/Documents/zerobull/proposals/<empresa-slug>/` del computador de la persona. El slug va en minúsculas, sin tildes y con guiones (por ejemplo, `grupo-safeteck`). Opciones: "Guardar en esa carpeta (Recomendado)" y "No guardar".
+- Si acepta y la sesión corre en su computador, crea la carpeta con `mkdir -p` y copia los dos archivos. Si ya existen, pregunta antes de sobrescribirlos.
+- Si la sesión corre en la nube, `~` es el contenedor y no su computador. Conecta una carpeta de su computador (`list_computer_folders` y luego `request_computer_folder`) y copia ahí. Si no hay ninguna disponible, dile que los archivos ya le llegaron por el chat y que puede guardarlos a mano en esa ruta.
+- Confirma la ruta final de cada archivo.
+
 **Importante:** el diseño usa la marca de un tercero. Entrégalo como archivos para que la persona decida cuándo mostrarlo; no lo publiques como página con URL pública.
