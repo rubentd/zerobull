@@ -1,0 +1,46 @@
+{
+  "lang": "es",
+  "output": "VyA-Propuesta-Rediseno.pdf",
+  "client": { "name": "VyA Consultores", "url": "vyachile.com", "logo": "logo_white.png" },
+  "theme": { "bg": "#16191D", "accent": "#D3145A", "accent_soft": "#F2A3C1" },
+  "slides": [
+    {
+      "eyebrow": "Portada",
+      "title": "En cinco segundos: quiénes son, qué inspeccionan y para quién",
+      "bullets": [
+        "Titular que dice el negocio: <b>inspección de obras viales</b>, no “consultoría y servicios a empresas”",
+        "MOP, Dirección de Vialidad e ISO 9001 · 14001 · 45001 visibles desde la primera pantalla",
+        "Una sola acción clara para mandantes: <b>Solicitar una propuesta</b>",
+        "Magenta y gris del logo sobre el gris asfalto: una marca técnica y actual"
+      ],
+      "image": "shots/hero.png"
+    },
+    {
+      "eyebrow": "Servicios",
+      "title": "Cuatro tipos de obra, cada uno con su resultado",
+      "bullets": [
+        "Rutas, puentes, conservación y urbanizaciones: el mandante encuentra su obra de inmediato",
+        "Fotos de terreno en lugar de texto corrido",
+        "Cada tarjeta lleva a pedir una propuesta para ese tipo de obra",
+        "Método PHVA explicado en 4 pasos, no en un párrafo de jerga"
+      ],
+      "image": "shots/services.png"
+    },
+    {
+      "eyebrow": "Nosotros",
+      "title": "Casi diez años de trayectoria, contados con confianza",
+      "bullets": [
+        "La historia desde 2017 y los mandantes reales, en dos párrafos",
+        "“Plazo, calidad y costo” como promesa central",
+        "Valores y Sistema de Gestión ISO presentados como prueba, no como relleno",
+        "Pensado para el evaluador de una licitación que revisa la empresa en su celular"
+      ],
+      "image": "shots/about.png"
+    }
+  ],
+  "cta": {
+    "title": "Hablemos",
+    "text": "Si deseas escuchar más de nuestras ideas y trabajar con nosotros, escríbenos.",
+    "button": "Escríbenos"
+  }
+}

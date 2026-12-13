@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VyA Consultores Chile · Asesoría a la Inspección Fiscal de obras viales</title>
+<meta name="description" content="VyA Consultores Chile SpA: asesoría a la inspección fiscal de rutas, carreteras, puentes y urbanizaciones para el MOP, la Dirección de Vialidad y clientes privados. Sistema de Gestión ISO 9001, 14001 y 45001.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mag:#D3145A; --mag-d:#A80F47; --mag-soft:#FBE7EF;
+  --ink:#16191D; --asph:#1F2429; --asph-2:#2A3037;
+  --gray:#9A9A9A; --line:#E3E1DC; --paper:#F5F4F0; --white:#fff;
+  --muted:#5C636B;
+  --h:'Archivo','Arial Narrow',Arial,sans-serif;
+  --b:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;
+  --m:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --cut:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);color:var(--ink);background:var(--white);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--m);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{font-family:var(--m);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mag);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--mag)}
+h1,h2,h3{font-family:var(--h);letter-spacing:-.015em;line-height:1.05}
+h2{font-size:clamp(34px,4.2vw,52px);font-weight:800}
+.lead{font-size:19px;color:var(--muted);max-width:640px}
+
+/* botones con corte en diagonal, como el logo */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--h);font-weight:700;font-size:16px;padding:16px 26px;border:0;cursor:pointer;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:background .2s}
+.btn-p{background:var(--mag);color:#fff}.btn-p:hover{background:var(--mag-d)}
+.btn-g{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.btn-g:hover{background:rgba(255,255,255,.18)}
+.arrow{font-family:var(--m)}
+
+/* barra superior */
+.top{background:var(--ink);color:#C9CDD2;font-size:13.5px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:20px}
+.top .tiso b{color:#fff;font-weight:500}
+.top .tiso span{color:var(--mag);margin:0 8px}
+.top a{color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;gap:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:46px;height:46px}
+.brand-t{font-family:var(--h);font-weight:800;font-size:21px;line-height:1;letter-spacing:-.01em}
+.brand-t small{display:block;font-family:var(--m);font-weight:400;font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-top:5px;text-transform:uppercase}
+nav ul{display:flex;gap:34px;list-style:none;font-weight:500;font-size:15.5px}
+nav a:hover{color:var(--mag)}
+header .btn{padding:13px 22px;font-size:15px}
+.btn{white-space:nowrap}
+
+/* portada */
+.hero{position:relative;min-height:calc(100vh - 122px);max-height:860px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--asph)}
+.hero-bg{position:absolute;inset:0;background:url(IMG_HERO) center 55%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,20,24,.92) 0%,rgba(17,20,24,.72) 45%,rgba(17,20,24,.25) 100%),linear-gradient(0deg,rgba(17,20,24,.85) 0%,rgba(17,20,24,0) 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:64px;padding-bottom:36px}
+.hero .eyebrow{color:#fff}.hero .eyebrow::before{background:var(--mag)}
+.hero h1{font-size:clamp(42px,5.4vw,74px);font-weight:800;max-width:900px;margin-bottom:26px}
+.hero h1 em{font-style:normal;color:var(--mag);}
+.hero p{font-size:19px;max-width:620px;color:#D9DDE1;margin-bottom:32px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.fact{padding:22px 24px 4px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:24px}
+.fact:last-child{border-right:0}
+.fact .k{font-family:var(--m);font-size:11.5px;letter-spacing:.12em;color:#AEB4BA;text-transform:uppercase}
+.fact .v{font-family:var(--h);font-weight:700;font-size:22px;margin-top:6px;line-height:1.2}
+
+/* mandantes */
+.clients{background:var(--paper);border-bottom:1px solid var(--line)}
+.clients .wrap{display:flex;align-items:center;gap:40px;padding-top:26px;padding-bottom:26px;flex-wrap:wrap}
+.clients .mono{color:var(--muted)}
+.clients ul{display:flex;gap:36px;list-style:none;flex-wrap:wrap;font-family:var(--h);font-weight:700;font-size:17px;color:var(--asph-2)}
+.clients li{display:flex;align-items:center;gap:10px}
+.clients li::before{content:"";width:8px;height:8px;background:var(--mag);transform:rotate(45deg)}
+
+section{padding:110px 0}
+.head{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+
+/* servicios */
+#services{background:#fff}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--paper);display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card .ph{aspect-ratio:4/3;background-size:cover;background-position:center;position:relative}
+.card .ph .km{position:absolute;left:0;top:0;background:var(--mag);color:#fff;font-family:var(--m);font-size:11.5px;letter-spacing:.1em;padding:7px 12px}
+.card .bd{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:23px;font-weight:700;margin-bottom:10px}
+.card p{font-size:15.5px;color:var(--muted);margin-bottom:16px}
+.card ul{list-style:none;font-size:14.5px;margin-bottom:20px;flex:1}
+.card li{padding:7px 0 7px 22px;border-top:1px solid var(--line);position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border:2px solid var(--mag);transform:rotate(45deg)}
+.card .lnk{font-family:var(--h);font-weight:700;font-size:15px;color:var(--mag)}
+
+/* proceso */
+#process{background:var(--asph);color:#fff;position:relative;overflow:hidden}
+#process::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 68px,rgba(255,255,255,.035) 68px 70px)}
+#process .wrap{position:relative}
+#process .lead{color:#B9BFC5}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px dashed rgba(255,255,255,.25)}
+.step{padding:34px 30px 10px 0;position:relative}
+.step::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--mag);transform:rotate(45deg)}
+.step .n{font-family:var(--m);font-size:12px;letter-spacing:.14em;color:var(--mag);margin-bottom:12px}
+.step h3{font-size:30px;font-weight:800;margin-bottom:12px}
+.step p{color:#C3C8CD;font-size:15.5px}
+
+/* nosotros */
+#about{background:#fff}
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
+.about-img{position:relative}
+.about-img .main{aspect-ratio:4/4.3;background:url(IMG_EQUIPO) 60% center/cover;clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%)}
+.about-img .tag{position:absolute;right:-28px;bottom:48px;background:var(--mag);color:#fff;padding:22px 26px;max-width:260px}
+.about-img .tag .y{font-family:var(--h);font-weight:800;font-size:46px;line-height:1}
+.about-img .tag .t{font-size:14px;margin-top:6px;line-height:1.4}
+.about p{color:var(--muted);margin-bottom:18px}
+.about p strong{color:var(--ink);font-weight:600}
+.quote{border-left:3px solid var(--mag);padding:6px 0 6px 22px;margin:28px 0;font-family:var(--h);font-size:24px;font-weight:700;line-height:1.3;color:var(--ink)}
+.values{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.values span{font-family:var(--m);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border:1.5px solid var(--line)}
+
+/* calidad */
+#quality{background:var(--paper)}
+.iso{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.iso-c{background:#fff;padding:34px 30px;border-top:4px solid var(--mag)}
+.iso-c .code{font-family:var(--h);font-weight:800;font-size:40px;line-height:1}
+.iso-c .code small{font-family:var(--m);font-size:13px;font-weight:400;color:var(--muted);display:block;margin-bottom:8px;letter-spacing:.1em}
+.iso-c h3{font-size:19px;margin:16px 0 8px;font-weight:700}
+.iso-c p{font-size:15px;color:var(--muted)}
+.plans{margin-top:22px;background:var(--asph);color:#fff;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.plans p{font-size:18px;max-width:780px}
+.plans p b{color:#fff}
+
+/* contacto */
+#contact{background:#fff;padding-bottom:0}
+.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:0;background:var(--asph);color:#fff}
+.c-side{position:relative;padding:56px 48px;background:linear-gradient(0deg,rgba(22,25,29,.94),rgba(22,25,29,.6)),url(IMG_SANTIAGO) center/cover;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+.c-side h2{color:#fff;margin-bottom:20px}
+.c-side p{color:#C9CDD2;max-width:420px}
+.c-side ul{list-style:none;margin-top:30px}
+.c-side li{padding:14px 0;border-top:1px solid rgba(255,255,255,.18);display:flex;gap:18px}
+.c-side li .mono{color:#AEB4BA;min-width:110px;padding-top:3px}
+form{padding:56px 48px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+form .full{grid-column:1/-1}
+label{display:block;font-family:var(--m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);background:var(--paper);border-radius:0;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mag);background:#fff}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
+.fine{font-size:13px;color:var(--muted)}
+
+footer{background:var(--ink);color:#AEB4BA;padding:64px 0 34px;margin-top:110px;font-size:15px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-brand{display:flex;gap:14px;align-items:center;color:#fff;margin-bottom:16px}
+.f-brand img{width:42px}
+footer h4{font-family:var(--m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:14px}
+footer ul{list-style:none}footer li{padding:4px 0}
+footer a:hover{color:#fff}
+.f-bot{display:flex;justify-content:space-between;padding-top:26px;font-size:13.5px;flex-wrap:wrap;gap:10px}
+
+@media (max-width:1080px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:20px}
+  nav{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .top .tiso{display:none}.top{font-size:12.5px}
+  header .wrap{height:68px}
+  header .btn{padding:11px 16px;font-size:14px}
+  .brand img{width:36px;height:36px}.brand-t{font-size:17px}.brand-t small{display:none}
+  .hero{min-height:auto}
+  .hero .wrap{padding-top:64px;padding-bottom:28px}
+  .hero p{font-size:17px}.hero h1{font-size:40px}
+  .hero .ctas{margin-bottom:40px}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact{margin-right:0;padding-right:12px;border-right:0}
+  .fact .v{font-size:18px}
+  section{padding:72px 0}
+  .head,.about,.contact{grid-template-columns:1fr;gap:28px}
+  .grid4,.iso,.steps{grid-template-columns:1fr}
+  .about-img .tag{right:12px;bottom:20px}
+  .plans{flex-direction:column;align-items:flex-start}
+  .c-side,form{padding:36px 22px}
+  form{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr;gap:30px}
+  footer{margin-top:72px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="tiso">Sistema de Gestión <b>ISO 9001</b><span>◆</span><b>ISO 14001</b><span>◆</span><b>ISO 45001</b></div>
+  <div>Asesoría a la Inspección Fiscal · <a href="#contact">Solicitar propuesta →</a></div>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="IMG_LOGO" alt="Logo VyA Consultores">
+    <span class="brand-t">VyA Consultores<small>Inspección de obras viales</small></span>
+  </a>
+  <nav><ul>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#process">Cómo trabajamos</a></li>
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#quality">Calidad</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul></nav>
+  <a class="btn btn-p" href="#contact">Solicitar propuesta</a>
+</div></header>
+
+<section class="hero" id="hero" style="padding:0">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">Asesoría a la Inspección Fiscal · Desde 2017</div>
+    <h1>Cada kilómetro de obra, inspeccionado <em>con rigor.</em></h1>
+    <p>Inspeccionamos la construcción, mejoramiento, reposición y conservación de rutas, carreteras, puentes y urbanizaciones para el sector público y privado, con plazo, calidad y costo bajo control.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="#contact">Solicitar una propuesta <span class="arrow">→</span></a>
+      <a class="btn btn-g" href="#services">Ver servicios</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="k">Fundada</div><div class="v">Enero de 2017</div></div>
+      <div class="fact"><div class="k">Mandantes</div><div class="v">MOP · Dirección de Vialidad</div></div>
+      <div class="fact"><div class="k">Sistema de Gestión</div><div class="v">ISO 9001 · 14001 · 45001</div></div>
+      <div class="fact"><div class="k">Obras</div><div class="v">Rutas · puentes · urbanizaciones</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="clients"><div class="wrap">
+  <span class="mono">Trabajamos para</span>
+  <ul>
+    <li>Ministerio de Obras Públicas</li>
+    <li>Dirección Nacional de Vialidad</li>
+    <li>Entidades públicas</li>
+    <li>Empresas privadas</li>
+  </ul>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Servicios</div><h2>Inspección técnica para cada tipo de obra vial</h2></div>
+    <p class="lead">Un equipo en terreno que controla que la obra se ejecute según el contrato, la normativa vigente y un plan de calidad hecho para su proyecto.</p>
+  </div>
+  <div class="grid4">
+    <article class="card">
+      <div class="ph" style="background-image:url(IMG_RUTAS)"><span class="km">01 · Rutas</span></div>
+      <div class="bd">
+        <h3>Rutas y carreteras</h3>
+        <p>Asesoría a la inspección fiscal en la construcción y el mejoramiento de rutas.</p>
+        <ul><li>Control de calidad conforme al contrato</li><li>Seguimiento de plazo y costo</li></ul>
+        <a class="lnk" href="#contact">Consultar →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="ph" style="background-image:url(IMG_PUENTES)"><span class="km">02 · Puentes</span></div>
+      <div class="bd">
+        <h3>Puentes y estructuras</h3>
+        <p>Inspección de la construcción y reposición de puentes y losas.</p>
+        <ul><li>Personal con experiencia en estructuras</li><li>Cumplimiento de normas de seguridad</li></ul>
+        <a class="lnk" href="#contact">Consultar →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="ph" style="background-image:url(IMG_CONSERVACION)"><span class="km">03 · Conservación</span></div>
+      <div class="bd">
+        <h3>Reposición y conservación</h3>
+        <p>Inspección de contratos de reposición y conservación de la red vial.</p>
+        <ul><li>Monitoreo constante de los trabajos</li><li>Cuidado del medio ambiente</li></ul>
+        <a class="lnk" href="#contact">Consultar →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="ph" style="background-image:url(IMG_URBANIZACION)"><span class="km">04 · Urbanización</span></div>
+      <div class="bd">
+        <h3>Urbanizaciones</h3>
+        <p>Inspección de obras de urbanización para entidades públicas y privadas.</p>
+        <ul><li>Plan de calidad por proyecto</li><li>Coordinación precisa con el mandante</li></ul>
+        <a class="lnk" href="#contact">Consultar →</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Cómo trabajamos</div><h2>Un método de mejora continua: PHVA</h2></div>
+    <p class="lead">Nuestro Sistema de Gestión planifica actividades, responsabilidades y recursos en cada contrato, y se revisa de forma permanente.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">PASO 01</div><h3>Planear</h3><p>Definimos un plan de calidad específico para el proyecto, según los requisitos del mandante.</p></div>
+    <div class="step"><div class="n">PASO 02</div><h3>Hacer</h3><p>Un equipo seleccionado con rigor inspecciona la obra en terreno, con los recursos técnicos necesarios.</p></div>
+    <div class="step"><div class="n">PASO 03</div><h3>Verificar</h3><p>Controlamos plazo, calidad y costo, y el cumplimiento de la normativa vigente.</p></div>
+    <div class="step"><div class="n">PASO 04</div><h3>Actuar</h3><p>Corregimos a tiempo y llevamos lo aprendido al siguiente contrato.</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div class="about-img">
+    <div class="main" role="img" aria-label="Inspector en una obra vial"></div>
+    <div class="tag"><div class="y">2017</div><div class="t">Nace VyA para gestionar proyectos de inspección de obras viales.</div></div>
+  </div>
+  <div>
+    <div class="eyebrow">Nosotros</div>
+    <h2>Las personas correctas en cada obra</h2>
+    <p style="margin-top:24px">VyA Consultores Chile SpA presta servicios de asesoría a la inspección de obras viales desde enero de 2017, con contratos del <strong>Ministerio de Obras Públicas</strong>, la <strong>Dirección Nacional de Vialidad</strong>, entidades públicas y empresas privadas.</p>
+    <p>La selección rigurosa de colaboradores es uno de nuestros pilares: cada integrante aporta conocimientos técnicos y prácticos sólidos en construcción e inspección, y trabaja en equipos coordinados y responsables.</p>
+    <div class="quote">Plazo, calidad y costo: los tres en cada estudio y en cada propuesta.</div>
+    <div class="values"><span>Seriedad</span><span>Responsabilidad</span><span>Compromiso</span><span>Profesionalismo</span></div>
+  </div>
+</div></section>
+
+<section id="quality"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Calidad, ambiente y seguridad</div><h2>Un Sistema de Gestión que se puede auditar</h2></div>
+    <p class="lead">Trabajamos conforme a tres normas internacionales, integradas en un mismo sistema centrado en el control eficiente de los procesos.</p>
+  </div>
+  <div class="iso">
+    <div class="iso-c"><div class="code"><small>ISO</small>9001</div><h3>Gestión de la calidad</h3><p>Procesos, responsabilidades y procedimientos documentados para cada contrato.</p></div>
+    <div class="iso-c"><div class="code"><small>ISO</small>14001</div><h3>Gestión ambiental</h3><p>Cuidado del medio ambiente en las obras que inspeccionamos.</p></div>
+    <div class="iso-c"><div class="code"><small>ISO</small>45001</div><h3>Seguridad y salud en el trabajo</h3><p>Prevención de riesgos para nuestro equipo y el de la obra.</p></div>
+  </div>
+  <div class="plans">
+    <p><b>Plan de calidad por proyecto.</b> Cada contrato recibe un plan propio, ajustado a los requisitos del mandante.</p>
+    <a class="btn btn-p" href="#contact">Solicitar propuesta →</a>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <div class="c-side">
+      <div>
+        <div class="eyebrow" style="color:#fff">Contacto</div>
+        <h2>¿Tiene una licitación u obra por inspeccionar?</h2>
+        <p>Cuéntenos el proyecto y le enviaremos una propuesta técnica y económica.</p>
+      </div>
+      <ul>
+        <li><span class="mono">Oficina</span><span>Santiago, Chile</span></li>
+        <li><span class="mono">Cobertura</span><span>Proyectos en todo el país</span></li>
+      </ul>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('.fine').textContent='Gracias. Le responderemos a la brevedad.'">
+      <div><label for="n">Nombre</label><input id="n" required></div>
+      <div><label for="o">Institución o empresa</label><input id="o"></div>
+      <div><label for="e">Correo</label><input id="e" type="email" required></div>
+      <div><label for="t">Teléfono</label><input id="t" type="tel"></div>
+      <div class="full"><label for="s">Tipo de obra</label>
+        <select id="s"><option>Rutas y carreteras</option><option>Puentes y estructuras</option><option>Reposición y conservación</option><option>Urbanizaciones</option><option>Otro</option></select></div>
+      <div class="full"><label for="m">Proyecto</label><textarea id="m" placeholder="Nombre del contrato, región, plazo estimado…"></textarea></div>
+      <button class="btn btn-p" type="submit">Enviar solicitud →</button>
+      <p class="fine full">Sus datos se usan solo para responder esta solicitud.</p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="f-grid">
+    <div>
+      <div class="f-brand"><img src="IMG_LOGO_W" alt=""><span class="brand-t" style="color:#fff">VyA Consultores Chile SpA</span></div>
+      <p style="max-width:380px">Asesoría a la Inspección Fiscal de obras viales para el sector público y privado.</p>
+    </div>
+    <div><h4>Servicios</h4><ul><li><a href="#services">Rutas y carreteras</a></li><li><a href="#services">Puentes y estructuras</a></li><li><a href="#services">Reposición y conservación</a></li><li><a href="#services">Urbanizaciones</a></li></ul></div>
+    <div><h4>Empresa</h4><ul><li><a href="#about">Nosotros</a></li><li><a href="#process">Cómo trabajamos</a></li><li><a href="#quality">Calidad</a></li><li><a href="#contact">Contacto</a></li></ul></div>
+  </div>
+  <div class="f-bot"><span>© 2026 VyA Consultores Chile SpA</span><span class="mono">ISO 9001 · ISO 14001 · ISO 45001</span></div>
+</div></footer>
+
+</body>
+</html>
