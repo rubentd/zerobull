@@ -65,7 +65,7 @@ export const es = {
       ['Español, inglés o ambos.', 'Una sola voz de marca que suena bien en los dos idiomas.'],
       ['Hecha para usarse.', 'El mismo equipo hace tus reels y ads: tu marca funciona en un celular, no solo en un PDF.'],
     ],
-    stepsTitle: 'Ves piezas reales, no teoría.',
+    stepsTitle: 'No solo diseñamos, hacemos la tarea primero.',
     steps: [
       ['Investigamos', 'Tus clientes, tu competencia y lo que la gente ya dice de ti.'],
       ['Decidimos', 'Una idea clara y una voz. Si tu logo está bien, te lo decimos.'],
