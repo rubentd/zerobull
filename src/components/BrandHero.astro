@@ -1,0 +1,45 @@
+---
+import Button from './ui/Button.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).brand;
+---
+<section id="top">
+  <div class="container intro">
+    <div class="copy">
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <h1 class="display" set:html={t.titleHtml} />
+      <p set:html={t.textHtml} />
+      <Button href="#postula" arrow>{t.cta}</Button>
+    </div>
+    <figure>
+      <div class="demo" role="img" aria-label={t.demo.label}>
+        <div class="before"><strong>{t.demo.before}</strong><em>{t.demo.beforeSub}</em></div>
+        <div class="after">
+          <svg width="132" height="132" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M16 84V32a13 13 0 0 1 24-7l10 17 10-17a13 13 0 0 1 24 7v28" stroke="#111" stroke-width="17" stroke-linejoin="round" /><path d="M84 68c5 7 8 10 8 15a8 8 0 0 1-16 0c0-5 3-8 8-15Z" fill="#ec6342" /></svg>
+          <div class="sign"><span class="name">{t.demo.after}</span><span class="line" set:html={t.demo.afterSubHtml} /></div>
+        </div>
+      </div>
+      <figcaption>{t.demo.note}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  section { padding: 48px 20px 72px; }
+  .intro { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1; }
+  .copy p { margin: 0; max-width: 520px; font-size: 20px; line-height: 1.45; color: var(--ink-muted); }
+  .copy p :global(strong) { color: var(--ink); }
+  figure { flex: 1 1 440px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .demo { display: flex; flex-direction: column; }
+  /* Letrero "antes": colores y fuente fuera del sistema a propósito. */
+  .before { align-self: flex-start; width: 78%; padding: 18px 20px 30px; transform: rotate(-3deg); display: flex; flex-direction: column; gap: 6px; border: 3px double #3a4a78; background: #cfcabf; color: #3a4a78; font-family: 'Times New Roman', Times, serif; text-align: center; }
+  .before strong { font-size: 25px; line-height: 1.1; text-shadow: 2px 2px 0 #a8a396; }
+  .before em { font-size: 14px; line-height: 1.4; color: #7a2323; }
+  .after { position: relative; align-self: flex-end; width: 92%; margin-top: -18px; padding: 34px 32px 30px; display: flex; flex-direction: column; gap: 26px; border-radius: var(--radius-bend); background: var(--lime); color: #111; }
+  .sign { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .name { font-weight: 900; font-stretch: 112%; font-size: clamp(48px, 6vw, 76px); line-height: .85; letter-spacing: -.045em; }
+  .line { font-weight: 700; font-size: 18px; line-height: 1.2; }
+  figcaption { align-self: flex-end; font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); }
+</style>

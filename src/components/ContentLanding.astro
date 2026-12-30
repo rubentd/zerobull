@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Marquee from './Marquee.astro';
+import Problem from './Problem.astro';
+import HowItWorks from './HowItWorks.astro';
+import Services from './Services.astro';
+import Results from './Results.astro';
+import Portfolio from './Portfolio.astro';
+import ContentFunnel from './ContentFunnel.astro';
+import ApplyForm from './ApplyForm.astro';
+import Industries from './Industries.astro';
+import Closing from './Closing.astro';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).marquee;
+---
+<Base landing="content">
+  <Hero />
+  <Marquee text={t.top} />
+  <Problem />
+  <HowItWorks />
+  <Services />
+  <Results />
+  <Portfolio />
+  <ContentFunnel />
+  <Marquee variant="lime" reverse tilt text={t.filter} />
+  <ApplyForm landing="content" />
+  <Industries />
+  <Closing />
+</Base>

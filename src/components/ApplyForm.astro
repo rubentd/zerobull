@@ -2,52 +2,56 @@
 import Icon from './ui/Icon.astro';
 import Eyebrow from './ui/Eyebrow.astro';
 import { site } from '../data/site';
+import { useTexts, type Landing } from '../i18n';
+interface Props { landing: Landing }
+const { landing } = Astro.props;
+const t = useTexts(Astro.currentLocale).form;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
 ---
 <section id="postula">
   <div class="container row">
     <div class="copy">
-      <Eyebrow>El filtro</Eyebrow>
-      <h2 class="display">No trabajamos con cualquiera.</h2>
-      <p>Tenemos un portafolio selecto: analizamos tu marca y solo te aceptamos si hay buen fit. Te respondemos con un sí o un no honesto.</p>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <h2 class="display">{t.title}</h2>
+      <p>{t.text}</p>
       <div class="zero">
         <div class="glow"></div>
-        <img src="/assets/zero/zero-arms-crossed.webp" width="463" height="800" alt="Zero con los brazos cruzados" loading="lazy" />
-        <p class="bubble">Si no hay fit,<br />te lo decimos.</p>
+        <img src="/assets/zero/zero-arms-crossed.webp" width="463" height="800" alt={t.alt} loading="lazy" />
+        <p class="bubble" set:html={t.bubbleHtml} />
       </div>
     </div>
 
     <div class="card" data-form-card>
-      <span class="sticker">solo buen fit</span>
-      <form data-endpoint={endpoint} novalidate>
-        <h3>Conversemos</h3>
-        <div class="field"><label for="fullName">Tu nombre</label>
-          <input id="fullName" name="fullName" type="text" required placeholder="María Pérez" autocomplete="name" aria-describedby="e-fullName" />
-          <span class="err" id="e-fullName" data-msg="Cuéntanos cómo te llamas" role="alert"></span></div>
-        <div class="field"><label for="organizationName">Nombre de tu negocio</label>
-          <input id="organizationName" name="organizationName" type="text" required placeholder="Ferretería Don Pepe" autocomplete="organization" aria-describedby="e-organizationName" />
-          <span class="err" id="e-organizationName" data-msg="Cuéntanos cómo se llama tu negocio" role="alert"></span></div>
-        <div class="field"><label for="instagram">Instagram</label>
-          <input id="instagram" name="instagram" type="text" required placeholder="@tunegocio" aria-describedby="e-instagram" />
-          <span class="err" id="e-instagram" data-msg="Necesitamos tu Instagram para ver tu marca" role="alert"></span></div>
+      <span class="sticker">{t.sticker}</span>
+      <form data-endpoint={endpoint} data-lang={Astro.currentLocale} data-landing={landing} data-no-endpoint={t.noEndpoint} data-failed={t.failed} novalidate>
+        <h3>{t.heading}</h3>
+        <div class="field"><label for="fullName">{t.name[0]}</label>
+          <input id="fullName" name="fullName" type="text" required placeholder={t.name[1]} autocomplete="name" aria-describedby="e-fullName" />
+          <span class="err" id="e-fullName" data-msg={t.name[2]} role="alert"></span></div>
+        <div class="field"><label for="organizationName">{t.business[0]}</label>
+          <input id="organizationName" name="organizationName" type="text" required placeholder={t.business[1]} autocomplete="organization" aria-describedby="e-organizationName" />
+          <span class="err" id="e-organizationName" data-msg={t.business[2]} role="alert"></span></div>
+        <div class="field"><label for="instagram">{t.instagram[0]}</label>
+          <input id="instagram" name="instagram" type="text" required placeholder={t.instagram[1]} aria-describedby="e-instagram" />
+          <span class="err" id="e-instagram" data-msg={t.instagram[2]} role="alert"></span></div>
         <div class="two">
-          <div class="field"><label for="industry">Rubro</label>
-            <select id="industry" name="industry"><option>Salud y estética</option><option>Comercio</option><option>Servicios profesionales</option><option>Otro</option></select></div>
-          <div class="field"><label for="budget">Presupuesto mensual</label>
-            <select id="budget" name="budget">{site.budgets.map((b) => <option>{b}</option>)}</select></div>
+          <div class="field"><label for="industry">{t.industry}</label>
+            <select id="industry" name="industry">{t.industries.map((industry) => <option>{industry}</option>)}</select></div>
+          <div class="field"><label for="budget">{t.budget[landing]}</label>
+            <select id="budget" name="budget">{t.budgets.map((budget) => <option>{budget}</option>)}</select></div>
         </div>
-        <div class="field"><label for="phone">WhatsApp</label>
-          <input id="phone" name="phone" type="tel" required placeholder="+56 9" autocomplete="tel" aria-describedby="e-phone" />
-          <span class="err" id="e-phone" data-msg="Necesitamos tu WhatsApp para responderte" role="alert"></span></div>
+        <div class="field"><label for="phone">{t.phone[0]}</label>
+          <input id="phone" name="phone" type="tel" required placeholder={t.phone[1]} autocomplete="tel" aria-describedby="e-phone" />
+          <span class="err" id="e-phone" data-msg={t.phone[2]} role="alert"></span></div>
         <p class="err form-err" data-form-error role="alert" tabindex="-1" hidden></p>
-        <button type="submit" class="submit">Enviar
+        <button type="submit" class="submit">{t.submit}
           <Icon name="arrow-up-right" size={24} stroke={2} /></button>
-        <p class="note">Te respondemos en {site.responseTime}, con un sí o un no honesto.</p>
+        <p class="note">{t.note}</p>
       </form>
       <div class="done" data-done hidden tabindex="-1">
-        <img src="/assets/zero/zero-thumbs-up.webp" width="462" height="800" alt="Zero con el pulgar arriba" loading="lazy" />
-        <h3>¡Enviado!</h3>
-        <p>Pronto nos contactaremos.</p>
+        <img src="/assets/zero/zero-thumbs-up.webp" width="462" height="800" alt={t.doneAlt} loading="lazy" />
+        <h3>{t.doneTitle}</h3>
+        <p>{t.doneText}</p>
       </div>
     </div>
   </div>
@@ -75,7 +79,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
     if (!ok) return form.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
     const endpoint = form.dataset.endpoint;
     if (!endpoint) {
-      formErr.textContent = 'El envío aún no está configurado. Escríbenos por WhatsApp mientras tanto.';
+      formErr.textContent = form.dataset.noEndpoint ?? '';
       formErr.hidden = false;
       return;
     }
@@ -85,14 +89,14 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), source: 'zerobull.agency' }),
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), source: 'zerobull.agency', language: form.dataset.lang, landing: form.dataset.landing }),
       });
       if (!res.ok) throw new Error(String(res.status));
       form.hidden = true;
       done.hidden = false;
       done.focus();
     } catch {
-      formErr.textContent = 'No pudimos enviar tu postulación. Inténtalo de nuevo o escríbenos por WhatsApp.';
+      formErr.textContent = form.dataset.failed ?? '';
       formErr.hidden = false;
       btn.disabled = false;
       formErr.focus();

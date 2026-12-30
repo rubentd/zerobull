@@ -1,0 +1,19 @@
+---
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).brand;
+---
+<section id="proceso">
+  <div class="container panel">
+    <h2 class="h2">{t.stepsTitle}</h2>
+    <ol>{t.steps.map(([title, text], i) => <li><span class="num" aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  section { padding: 36px 20px; }
+  .panel { display: flex; flex-direction: column; gap: 36px; padding: 44px 32px; border-radius: 48px; background: var(--peach); color: #111; }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; }
+  li { display: flex; flex-direction: column; gap: 10px; }
+  .num { font-weight: 400; font-size: 96px; line-height: .8; letter-spacing: -.06em; }
+  h3 { margin: 0; font-weight: 800; font-size: 22px; line-height: 1.15; }
+  p { margin: 0; line-height: 1.45; }
+</style>

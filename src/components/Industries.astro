@@ -1,11 +1,13 @@
 ---
-import { industries } from '../data/site';
+import { industryChips } from '../data/site';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).industries;
 ---
 <section>
   <div class="container col">
-    <h2><span class="big">No importa tu industria:</span><span class="small">desde una <span class="hl">ferretería</span> hasta una consultora de <span class="hl">machine learning</span>.</span></h2>
-    <p>Si vendes algo, tiene una historia que contar en 15 segundos.</p>
-    <ul>{industries.map((i) => <li class={i.bg} style={i.tilt ? `transform:rotate(${i.tilt}deg)` : undefined}>{i.label}</li>)}</ul>
+    <h2><span class="big">{t.title}</span><span class="small" set:html={t.subHtml} /></h2>
+    <p>{t.text}</p>
+    <ul>{industryChips.map((chip, i) => <li class={chip.bg} style={chip.tilt ? `transform:rotate(${chip.tilt}deg)` : undefined}>{t.items[i]}</li>)}</ul>
   </div>
 </section>
 <style>
@@ -14,7 +16,7 @@ import { industries } from '../data/site';
   h2 { margin: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; max-width: 1000px; font-weight: 900; font-stretch: 112%; letter-spacing: -.035em; }
   .big { font-size: clamp(40px, 7vw, 96px); line-height: .92; color: var(--orange-text); }
   .small { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; }
-  .hl { padding: 0 .12em; }
+  .small :global(.hl) { padding: 0 .12em; }
   p { margin: 0; color: var(--ink-muted); font-size: 18px; max-width: 560px; }
   ul { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 980px; margin: 0; padding: 0; list-style: none; }
   li { padding: 12px 22px; border-radius: 999px; font-weight: 700; color: #111; }

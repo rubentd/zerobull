@@ -1,36 +1,33 @@
 ---
 import Icon from './ui/Icon.astro';
 import Eyebrow from './ui/Eyebrow.astro';
-const goals = [
-  ['Compra', 'shopping-bag', 'Anuncios pensados para que te compren: en tu tienda online, tu local o por mensaje.'],
-  ['Engagement', 'heart', 'Más interacción con tu marca: likes, comentarios, compartidos y seguidores nuevos.'],
-  ['Leads', 'user-plus', 'Personas interesadas que te escriben, llenan un formulario o piden una cotización.'],
-];
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).results;
 ---
 <section id="resultados">
   <div class="container row">
     <div class="copy">
-      <Eyebrow>Resultados</Eyebrow>
-      <h2 class="h2">Medimos lo que importa.</h2>
-      <p>Cada negocio es distinto, así que no prometemos cifras mágicas. Definimos contigo el objetivo de cada campaña y te mostramos cómo se mide.</p>
-      <img src="/assets/zero/zero-dashboard.webp" width="583" height="800" alt="Zero revisando las métricas en su laptop" loading="lazy" />
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <h2 class="h2">{t.title}</h2>
+      <p>{t.text}</p>
+      <img src="/assets/zero/zero-dashboard.webp" width="583" height="800" alt={t.alt} loading="lazy" />
     </div>
     <div class="defs">
       <div class="card orange bend">
         <span class="label">ROAS</span>
-        <span class="name">Retorno de la inversión en anuncios</span>
-        <p>Cuánto vendes por cada peso que inviertes en publicidad. Si inviertes $1 y vendes $4, tu ROAS es 4x.</p>
+        <span class="name">{t.roas[0]}</span>
+        <p>{t.roas[1]}</p>
       </div>
       <div class="card surface">
         <span class="label">CAC</span>
-        <span class="name">Costo de adquirir un cliente</span>
-        <p>Cuánto te cuesta, en promedio, conseguir un cliente nuevo: lo invertido dividido entre los clientes que llegaron.</p>
+        <span class="name">{t.cac[0]}</span>
+        <p>{t.cac[1]}</p>
       </div>
       <div class="card peach wide">
-        <span class="label">OBJETIVOS DE CAMPAÑA</span>
-        <span class="name">¿Qué quieres lograr? Elegimos el objetivo y medimos según eso.</span>
+        <span class="label">{t.goalsLabel}</span>
+        <span class="name">{t.goalsTitle}</span>
         <ul>
-          {goals.map(([t, ic, d]) => <li><Icon name={ic} size={30} stroke={1.6} /><strong>{t}</strong><span>{d}</span></li>)}
+          {t.goals.map(([goal, icon, text]) => <li><Icon name={icon} size={30} stroke={1.6} /><strong>{goal}</strong><span>{text}</span></li>)}
         </ul>
       </div>
     </div>

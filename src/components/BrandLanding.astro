@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import ApplyForm from './ApplyForm.astro';
+import BrandHero from './BrandHero.astro';
+import BrandProcess from './BrandProcess.astro';
+import BrandTracks from './BrandTracks.astro';
+import Closing from './Closing.astro';
+import Marquee from './Marquee.astro';
+import Sites from './Sites.astro';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale);
+const beanie = { src: '/assets/zero/zero-beanie.webp', width: 493, height: 800 };
+---
+<Base landing="brand">
+  <BrandHero />
+  <Marquee text={t.marquee.brand} />
+  <BrandTracks />
+  <BrandProcess />
+  <section id="portafolio">
+    <div class="container col"><h2 class="h2">{t.brand.sitesTitle}</h2><Sites /></div>
+  </section>
+  <Marquee variant="lime" reverse tilt text={t.marquee.filter} />
+  <ApplyForm landing="brand" />
+  <Closing {...t.brand.closing} image={beanie} />
+</Base>
+<style>
+  section { padding: 36px 20px 80px; }
+  .col { display: flex; flex-direction: column; gap: 32px; }
+</style>

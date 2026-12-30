@@ -1,0 +1,17 @@
+---
+interface Props { name: string; host: string; href: string; image: string; text: string; newTab: string }
+const { name, host, href, image, text, newTab } = Astro.props;
+---
+<a {href} target="_blank" rel="noopener" class="site" aria-label={`${name}: ${text} (${newTab})`}>
+  <img src={image} width="1280" height="800" alt="" loading="lazy" />
+  <span class="info"><strong>{name}</strong><span class="text">{text}</span><span class="host">{host}</span></span>
+</a>
+<style>
+  .site { display: flex; flex-direction: column; border-radius: 32px; overflow: hidden; background: var(--surface); text-decoration: none; }
+  img { display: block; width: 100%; height: auto; }
+  .info { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px 24px; }
+  strong { font-weight: 800; font-size: 22px; line-height: 1.2; }
+  .text { font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
+  .host { margin-top: 6px; font-family: var(--font-mono); font-weight: 600; font-size: 13px; color: var(--lime); }
+  .site:hover .host { text-decoration: underline; }
+</style>

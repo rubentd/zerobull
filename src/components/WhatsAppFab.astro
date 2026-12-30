@@ -1,8 +1,10 @@
 ---
 import Icon from './ui/Icon.astro';
 import { site } from '../data/site';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).closing;
 ---
-<a href={site.whatsapp.link} class="fab" aria-label="Escríbenos por WhatsApp" data-fab>
+<a href={site.whatsapp.link} class="fab" aria-label={t.whatsapp} data-fab>
   <Icon name="whatsapp" size={36} stroke={1.6} />
 </a>
 <script>

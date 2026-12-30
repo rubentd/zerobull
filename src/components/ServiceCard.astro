@@ -1,9 +1,10 @@
 ---
 import Icon from './ui/Icon.astro';
-interface Props { title: string; items: string[]; cta: string; variant: 'orange' | 'cream' | 'lime'; bend?: boolean }
-const { title, items, cta, variant, bend = false } = Astro.props;
+interface Props { title: string; items: string[]; cta: string; variant: 'orange' | 'cream' | 'lime'; bend?: boolean; href?: string; label?: string }
+const { title, items, cta, variant, bend = false, href = '#postula', label } = Astro.props;
 ---
-<a href="#postula" class:list={['card', variant, { bend }]}>
+<a href={href} class:list={['card', variant, { bend }]}>
+  {label && <span class="label">{label}</span>}
   <h3>{title}</h3>
   <ul>{items.map((i) => <li>ø {i}</li>)}</ul>
   <span class="cta">{cta}
@@ -14,6 +15,7 @@ const { title, items, cta, variant, bend = false } = Astro.props;
   .card { display: flex; flex-direction: column; gap: 18px; min-height: 340px; padding: 40px 30px 30px; border-radius: 48px; color: #111; text-decoration: none; }
   .orange { background: var(--orange); } .cream { background: var(--cream); } .lime { background: var(--lime); }
   .bend { min-height: 400px; padding-top: 64px; border-radius: var(--radius-bend); }
+  .label { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: .1em; }
   h3 { margin: 0; font-weight: 900; font-stretch: 112%; font-size: clamp(28px, 7vw, 34px); line-height: 1; letter-spacing: -.025em; overflow-wrap: break-word; }
   @media (max-width: 479px) { h3 { hyphens: auto; } }
   ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 17px; }
