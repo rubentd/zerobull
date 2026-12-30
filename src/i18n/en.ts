@@ -65,7 +65,7 @@ export const en: Dictionary = {
       ['English, Spanish or both.', 'One brand voice that sounds right in both languages. Not translated. Written.'],
       ['Built to be used.', 'The same team makes reels and ads, so your brand works on a phone, not just in a PDF.'],
     ],
-    stepsTitle: 'You see real pieces, not theory.',
+    stepsTitle: 'We don’t just design. We do our homework first.',
     steps: [
       ['We dig', 'Your customers, your competitors and what people already say about you.'],
       ['We decide', 'One clear idea and a voice. If your logo is fine, we tell you.'],
