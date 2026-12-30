@@ -1,31 +1,22 @@
 ---
 import Eyebrow from './ui/Eyebrow.astro';
+import { useTexts } from '../i18n';
 // Embudo: las 6 etapas del customer journey agrupadas en TOFU, MOFU y BOFU.
-const groups = [
-  {
-    key: 'TOFU', full: 'Top of the funnel', name: 'Que te descubran', q: '¿Qué problema tengo?',
-    stages: [{ n: 'Conciencia', c: 'var(--lime)' }, { n: 'Descubrimiento', c: '#c6e43f' }],
-    items: ['Reels en tendencia', 'Humor y memes de tu rubro', 'Animaciones que explican'],
-  },
-  {
-    key: 'MOFU', full: 'Middle of the funnel', name: 'Que te prefieran', q: '¿Por qué tú y no otro?',
-    stages: [{ n: 'Evaluación', c: 'var(--orange)' }, { n: 'Intención', c: 'var(--orange-press)' }],
-    items: ['Carruseles educativos', 'Detrás de cámaras', 'Tips y mitos de experto'],
-  },
-  {
-    key: 'BOFU', full: 'Bottom of the funnel', name: 'Que te compren (y vuelvan)', q: '¿Por qué comprar ahora?',
-    stages: [{ n: 'Compra', c: 'var(--peach)' }, { n: 'Lealtad', c: 'var(--cream)' }],
-    items: ['Ads con oferta clara', 'Testimonios y casos reales', 'UGC y contenido para clientes'],
-  },
+const t = useTexts(Astro.currentLocale).funnel;
+const levels = [
+  { key: 'TOFU', full: 'Top of the funnel', colors: ['var(--lime)', '#c6e43f'] },
+  { key: 'MOFU', full: 'Middle of the funnel', colors: ['var(--orange)', 'var(--orange-press)'] },
+  { key: 'BOFU', full: 'Bottom of the funnel', colors: ['var(--peach)', 'var(--cream)'] },
 ];
+const groups = levels.map((level, i) => ({ ...level, ...t.groups[i] }));
 // Cada franja se angosta 4 % por lado respecto a la anterior.
 const STEP = 4;
 ---
 <section id="etapas">
   <div class="container col">
     <div class="top">
-      <div class="head"><Eyebrow>Estrategia</Eyebrow><h2 class="h2">Que te <span class="hl">descubran</span>, te <span class="hl">elijan</span> y te vuelvan a comprar.</h2></div>
-      <p>Un reel viral no basta. Creamos contenido para cada momento del cliente: desde que te descubre hasta que te vuelve a comprar.</p>
+      <div class="head"><Eyebrow>{t.eyebrow}</Eyebrow><h2 class="h2" set:html={t.titleHtml} /></div>
+      <p>{t.text}</p>
     </div>
     <ol class="funnel">
       {groups.map((g, gi) => (
@@ -37,12 +28,12 @@ const STEP = 4;
           <div class="cone">
             {g.stages.map((s, si) => {
               const i = gi * 2 + si, a = i * STEP, b = (i + 1) * STEP;
-              return <span class="slice" style={`background:${s.c};clip-path:polygon(${a}% 0,${100 - a}% 0,${100 - b}% 100%,${b}% 100%)`}>{s.n}</span>;
+              return <span class="slice" style={`background:${g.colors[si]};clip-path:polygon(${a}% 0,${100 - a}% 0,${100 - b}% 100%,${b}% 100%)`}>{s}</span>;
             })}
           </div>
           <div class="side c">
             <span class="name">{g.name}</span>
-            <ul>{g.items.map((t) => <li>{t}</li>)}</ul>
+            <ul>{g.items.map((item) => <li>{item}</li>)}</ul>
           </div>
         </li>
       ))}

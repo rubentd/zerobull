@@ -1,0 +1,25 @@
+---
+import ServiceCard from './ServiceCard.astro';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).brand;
+---
+<section id="marca">
+  <div class="container col">
+    <h2 class="h2">{t.tracksTitle}</h2>
+    <div class="tracks">
+      <ServiceCard variant="orange" {...t.fresh} />
+      <ServiceCard variant="cream" bend {...t.revive} />
+    </div>
+    <ul class="facts">{t.facts.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ul>
+  </div>
+</section>
+<style>
+  section { padding: 80px 20px 36px; }
+  .col { display: flex; flex-direction: column; gap: 14px; }
+  .h2 { max-width: 820px; margin-bottom: 18px; }
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px; }
+  .facts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+  .facts li { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 32px; background: var(--surface); }
+  .facts h3 { margin: 0; font-weight: 900; font-stretch: 112%; font-size: 26px; line-height: 1.05; letter-spacing: -.02em; }
+  .facts p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink-muted); }
+</style>

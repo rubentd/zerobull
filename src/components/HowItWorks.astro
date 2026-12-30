@@ -1,18 +1,21 @@
 ---
 import Eyebrow from './ui/Eyebrow.astro';
 import NumberedTile from './NumberedTile.astro';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).how;
+const [film, edit, post, measure] = t.steps;
 ---
 <section id="como">
   <div class="container col">
     <div class="top">
-      <div class="head"><Eyebrow>Cómo funciona</Eyebrow><h2 class="h2">Tú solo apareces. <span class="o">Nosotros hacemos el resto.</span></h2></div>
-      <p>1 a 2 horas en tu oficina, cada quince días o una vez al mes. Salimos con decenas de clips en tendencia.</p>
+      <div class="head"><Eyebrow>{t.eyebrow}</Eyebrow><h2 class="h2" set:html={t.titleHtml} /></div>
+      <p>{t.text}</p>
     </div>
     <div class="frame">
-      <NumberedTile n="01" title="Te grabamos" text="Vamos a tu negocio, nosotros dirigimos, tú solo apareces." image="/assets/zero/zero-camera.webp" alt="Zero grabando con una cámara de cine" w={573} h={800} bg="#ec6342" numColor="#ddfe52" />
-      <NumberedTile n="02" title="Editamos" text="Cortes, subtítulos y ritmo pensados para frenar el scroll. Tú no tocas nada." image="/assets/zero/zero-editing.webp" alt="Zero editando un video en su laptop" w={641} h={800} bg="#f8cdb9" numColor="#ec6342" />
-      <NumberedTile n="03" title="Publicamos" text="Con estrategia y la voz de tu marca en Instagram y TikTok. Nada de contenido a lo loco." image="/assets/zero/zero-phone.webp" alt="Zero publicando desde su celular en Instagram y TikTok" w={509} h={800} bg="#111" numColor="#ddfe52" />
-      <NumberedTile n="04" title="Medimos" text="Clientes y ventas reales. Números claros, cada mes." image="/assets/zero/zero-dashboard.webp" alt="Zero revisando el panel de métricas: ROAS, MRR y CAC" w={583} h={800} bg="#ec6342" numColor="#ddfe52" />
+      <NumberedTile n="01" {...film} image="/assets/zero/zero-camera.webp" w={573} h={800} bg="#ec6342" numColor="#ddfe52" />
+      <NumberedTile n="02" {...edit} image="/assets/zero/zero-editing.webp" w={641} h={800} bg="#f8cdb9" numColor="#ec6342" />
+      <NumberedTile n="03" {...post} image="/assets/zero/zero-phone.webp" w={509} h={800} bg="#111" numColor="#ddfe52" />
+      <NumberedTile n="04" {...measure} image="/assets/zero/zero-dashboard.webp" w={583} h={800} bg="#ec6342" numColor="#ddfe52" />
     </div>
   </div>
 </section>
@@ -21,7 +24,7 @@ import NumberedTile from './NumberedTile.astro';
   .col { display: flex; flex-direction: column; gap: 32px; }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
   .head { display: flex; flex-direction: column; gap: 14px; max-width: 700px; }
-  .o { color: var(--orange-text); }
+  .head :global(.o) { color: var(--orange-text); }
   .top p { margin: 0; max-width: 380px; color: var(--ink-muted); font-size: 18px; }
   .frame { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; padding: 14px; border-radius: 48px; background: var(--lime); color: #111; }
   @media (max-width: 767px) {

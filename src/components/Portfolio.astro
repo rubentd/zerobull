@@ -1,20 +1,25 @@
 ---
 import Eyebrow from './ui/Eyebrow.astro';
 import ReelCard from './ReelCard.astro';
+import Sites from './Sites.astro';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).portfolio;
 const wrapped = Array.from({ length: 10 }, (_, i) => `/assets/reels/wrapped/${String(i + 1).padStart(2, '0')}.webp`);
 ---
 <section id="portafolio">
   <div class="container col">
     <div class="top">
-      <div class="head"><Eyebrow>Portafolio</Eyebrow><h2 class="h2">Reels que <span class="hl">atraen</span>.<br class="br-m" /> Ads que <span class="hl">venden</span>.</h2></div>
+      <div class="head"><Eyebrow>{t.eyebrow}</Eyebrow><h2 class="h2" set:html={t.titleHtml} /></div>
     </div>
     <!-- PLACEHOLDERS: reels, rubros y vistas pendientes. data-rubro es provisional. -->
     <div class="reels">
-      <ReelCard rubro="salud" variant="orange" featured tags={['TENDENCIAS', 'HUMOR']} title="“Dice que vio un reel tuyo”" video="/assets/reels/te-busca-un-cliente.mp4" poster="/assets/reels/te-busca-un-cliente-poster.webp" />
-      <ReelCard rubro="servicios" variant="surface" tags={['TENDENCIAS', 'CARRUSEL']} title="Seguimos las tendencias del momento" sub="Qubitsuite Wrapped, inspirado en Spotify Wrapped" slides={wrapped} />
-      <ReelCard rubro="servicios" variant="surface" tags={['ANIMACIÓN']} title="Animaciones ilustrativas" sub="En el estilo que mejor ilustre tu marca y tu mensaje" video="/assets/reels/animacion-senales-depresion.mp4" poster="/assets/reels/animacion-senales-depresion-poster.webp" />
-      <ReelCard rubro="servicios" variant="lime" tags={['UGC', 'ADS']} title="¿No quieres aparecer en cámara?" sub="También tenemos expert@s en contenidos UGC para grabar por ti" video="/assets/reels/ad-qubitsuite.mp4" poster="/assets/reels/ad-qubitsuite-poster.webp" />
+      <ReelCard rubro="salud" variant="orange" featured {...t.trend} video="/assets/reels/te-busca-un-cliente.mp4" poster="/assets/reels/te-busca-un-cliente-poster.webp" />
+      <ReelCard rubro="servicios" variant="surface" {...t.wrapped} slides={wrapped} />
+      <ReelCard rubro="servicios" variant="surface" {...t.animation} video="/assets/reels/animacion-senales-depresion.mp4" poster="/assets/reels/animacion-senales-depresion-poster.webp" />
+      <ReelCard rubro="servicios" variant="lime" {...t.ugc} video="/assets/reels/ad-qubitsuite.mp4" poster="/assets/reels/ad-qubitsuite-poster.webp" />
     </div>
+    <h3>{t.sitesTitle}</h3>
+    <Sites />
   </div>
 </section>
 <script>
@@ -45,11 +50,12 @@ const wrapped = Array.from({ length: 10 }, (_, i) => `/assets/reels/wrapped/${St
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
   .head { display: flex; flex-direction: column; gap: 14px; }
   .head .h2 { white-space: nowrap; font-size: clamp(14px, calc(5vw - 2px), 64px); }
-  .br-m { display: none; }
+  .head :global(.br-m) { display: none; }
+  h3 { margin: 36px 0 0; font-weight: 900; font-stretch: 112%; font-size: clamp(28px, 4vw, 48px); line-height: 1; letter-spacing: -.03em; }
   .reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
   @media (max-width: 767px) {
     .head .h2 { font-size: clamp(24px, 7.6vw, 52px); }
-    .br-m { display: inline; }
+    .head :global(.br-m) { display: inline; }
     .reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; }
     .reels :global(.reel) { flex: 0 0 46vw; scroll-snap-align: start; }
   }

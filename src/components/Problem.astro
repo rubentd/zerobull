@@ -1,22 +1,25 @@
 ---
 import Icon from './ui/Icon.astro';
 import Eyebrow from './ui/Eyebrow.astro';
+import { useTexts } from '../i18n';
+const t = useTexts(Astro.currentLocale).problem;
+const [time, cringe, sales] = t.cards;
 ---
 <section>
   <div class="container col">
-    <div class="head"><Eyebrow>El problema</Eyebrow><h2 class="h2">Sabes que tienes que estar en redes. Pero…</h2></div>
+    <div class="head"><Eyebrow>{t.eyebrow}</Eyebrow><h2 class="h2">{t.title}</h2></div>
     <div class="cards">
       <div class="card peach">
         <Icon name="clock" size={44} stroke={1.6} style="color:#111" />
-        <div><h3>No tienes tiempo.</h3><p class="dim">Tu negocio no se atiende solo. Grabar, editar y publicar es otro trabajo completo.</p></div>
+        <div><h3>{time[0]}</h3><p class="dim">{time[1]}</p></div>
       </div>
       <div class="card orange bend">
         <Icon name="emoji-sad" size={44} stroke={1.6} style="color:#111" />
-        <div><h3>Te da cringe grabarte.</h3><p>Hablarle a una cámara no es para todos. Tranquilo: para eso estamos nosotros.</p></div>
+        <div><h3>{cringe[0]}</h3><p>{cringe[1]}</p></div>
       </div>
       <div class="card dark">
         <Icon name="graph-down" size={44} stroke={1.6} style="color:#ec6342" />
-        <div class="txt"><h3>Y lo que publicas no vende.</h3><p class="muted">Likes no pagan cuentas. Clientes sí.</p></div>
+        <div class="txt"><h3>{sales[0]}</h3><p class="muted">{sales[1]}</p></div>
         <img src="/assets/zero/zero-profile.webp" width="703" height="800" alt="" aria-hidden="true" loading="lazy" />
       </div>
     </div>

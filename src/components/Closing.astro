@@ -1,20 +1,24 @@
 ---
 import Button from './ui/Button.astro';
 import { site } from '../data/site';
+import { useTexts } from '../i18n';
+interface Props { title?: string; text?: string; alt?: string; image?: { src: string; width: number; height: number } }
+const t = useTexts(Astro.currentLocale).closing;
+const { title = 'Zero Bullshit.', text = t.text, alt = t.alt, image = { src: '/assets/zero/zero-celebrating.webp', width: 571, height: 800 } } = Astro.props;
 ---
 <section>
   <div class="container block">
     <div class="copy">
-      <h2 class="display">Zero Bullshit.</h2>
-      <p>Te traemos clientes y ventas. Tú sigues con tu negocio.</p>
+      <h2 class:list={['display', { long: title.length > 20 }]}>{title}</h2>
+      <p>{text}</p>
       <div class="actions">
-        <Button href="#postula" variant="ink" arrow>Conversemos</Button>
-        <Button href={site.whatsapp.link} variant="lime" icon>Escríbenos por WhatsApp</Button>
+        <Button href="#postula" variant="ink" arrow>{t.cta}</Button>
+        <Button href={site.whatsapp.link} variant="lime" icon>{t.whatsapp}</Button>
       </div>
     </div>
     <div class="art">
       <img class="burst" src="/assets/zero/zero-burst.webp" width="151" height="226" alt="" aria-hidden="true" loading="lazy" />
-      <img class="zero" src="/assets/zero/zero-celebrating.webp" width="571" height="800" alt="Zero celebrando" loading="lazy" />
+      <img class="zero" {...image} alt={alt} loading="lazy" />
     </div>
   </div>
 </section>
@@ -23,6 +27,9 @@ import { site } from '../data/site';
   .block { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 56px 48px 0; border-radius: 48px 120px 48px 48px / 48px 170px 48px 48px; background: var(--orange); color: #111; }
   .copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 56px; }
   .display { font-size: clamp(56px, 8vw, 120px); line-height: .9; letter-spacing: -.045em; }
+  /* Los títulos largos bajan de tamaño para que ninguna palabra se corte en el celular. */
+  .long { font-size: clamp(34px, 11vw, 56px); }
+  @media (min-width: 768px) { .long { font-size: clamp(56px, 7vw, 96px); } }
   p { margin: 0; font-size: 20px; font-weight: 600; max-width: 460px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .art { flex: 1 1 340px; min-width: 0; position: relative; display: flex; justify-content: center; align-items: flex-end; height: 340px; }
